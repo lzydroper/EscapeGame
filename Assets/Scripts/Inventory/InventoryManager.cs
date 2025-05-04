@@ -1,0 +1,113 @@
+using UnityEngine;
+
+namespace Inventory
+{
+    public class InventoryManager : MonoBehaviour
+    {
+        public static InventoryManager I;
+        void Awake()
+        {
+            I = this;
+        }
+        
+        public InventorySlot[] slots;
+        public InventoryItem inventoryItemPrefab;
+        public int maxSelectedSlots = 7;
+        public int selectedSlotIndex = -1;
+        void ChangeSelectedSlot(int slotIndex)
+        {
+            if (slotIndex >= 0)
+            {
+                if (selectedSlotIndex >= 0) slots[selectedSlotIndex].Deselect();
+                selectedSlotIndex = slotIndex;
+                slots[selectedSlotIndex].Select();
+            }
+        }
+
+        void Start()
+        {
+            maxSelectedSlots = slots.Length;
+            ChangeSelectedSlot(0);
+        }
+
+        void Update()
+        {
+            if (Input.inputString is not null &&
+                int.TryParse(Input.inputString, out int number) &&
+                number >= 1 && number <= maxSelectedSlots)
+            {
+                ChangeSelectedSlot(number - 1);
+            }
+            
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+            if (scroll != 0f) // 仅在滚轮滚动时执行
+            {
+                int direction = scroll > 0 ? -1 : 1;
+                int newIndex = (selectedSlotIndex + direction + maxSelectedSlots) % maxSelectedSlots;
+        
+                if (newIndex != selectedSlotIndex) // 避免无意义调用
+                {
+                    ChangeSelectedSlot(newIndex);
+                }
+            }
+        }
+        
+        public int AddItem(Item item, int amount = 1)
+        {
+            // 第一步：先填充已有的相同物品槽
+            foreach (InventorySlot slot in slots)
+            {
+                InventoryItem itemInSlot = slot.GetComponentInChildren<InventoryItem>();
+                if (itemInSlot is not null && itemInSlot.item == item)
+                {
+                    int canAdd = item.maxStacked - itemInSlot.count;
+                    if (canAdd > 0)
+                    {
+                        int toAdd = Mathf.Min(canAdd, amount);
+                        itemInSlot.ChangeItemCount(toAdd);
+                        amount -= toAdd;
+                        if (amount == 0) return 0;
+                    }
+                }
+            }
+
+            // 第二步：将剩余数量放到空槽中，逐个生成新物品
+            foreach (InventorySlot slot in slots)
+            {
+                InventoryItem itemInSlot = slot.GetComponentInChildren<InventoryItem>();
+                if (itemInSlot == null)
+                {
+                    int toAdd = Mathf.Min(item.maxStacked, amount);
+                    SpawnItem(item, slot, toAdd);
+                    amount -= toAdd;
+                    if (amount == 0) return 0;
+                }
+            }
+
+            // 第三步：返回剩余数量（说明已经没有空间了）
+            return amount;
+        }
+        
+        int SpawnItem(Item item, InventorySlot slot, int amount = 1)
+        {
+            InventoryItem newItem = Instantiate(inventoryItemPrefab, slot.transform);
+            return newItem.InitializeItem(item, amount);
+        }
+
+        public Item GetSelectedItem()
+        {
+            InventoryItem itemInSlot = slots[selectedSlotIndex].GetComponentInChildren<InventoryItem>();
+            return itemInSlot?.item;
+        }
+        
+        public bool UseSelectedItem(int amount = 1)
+        {
+            InventoryItem itemInSlot = slots[selectedSlotIndex].GetComponentInChildren<InventoryItem>();
+            if (itemInSlot is not null)
+            {
+                return itemInSlot.ChangeItemCount(-amount);
+            }
+            return false;
+        }
+    }
+}
