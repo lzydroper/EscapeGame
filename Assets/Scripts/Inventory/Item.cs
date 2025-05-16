@@ -9,5 +9,8 @@ namespace Inventory
         [TextArea(3,3)]public string itemDescribe;
         public Sprite sprite;
         public int maxStacked = 1;
+        
+        public bool throwable = false;
+        public GameObject throwPrefab;
     }
 }

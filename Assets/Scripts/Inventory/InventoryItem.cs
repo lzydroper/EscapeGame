@@ -5,6 +5,7 @@ namespace Inventory
 {
     public class InventoryItem : MonoBehaviour
     {
+        public InventorySlot slot;
         public Image image;
         public Text countText;
         public Item item;
@@ -12,6 +13,7 @@ namespace Inventory
         
         void Awake()
         {
+            slot = GetComponentInParent<InventorySlot>();
             RefreshCount();
         }
         
@@ -35,8 +37,10 @@ namespace Inventory
                 if (count > 0)
                 {
                     RefreshCount();
-                }else {
-                    Destroy(gameObject);
+                }else
+                {
+                    InitializeItem(InventoryManager.I.emptyItem, 0);
+                    // Destroy(gameObject);
                 }
                 return true;
             }
@@ -47,6 +51,15 @@ namespace Inventory
         {
             countText.text = count.ToString();
             countText.gameObject.SetActive(count > 1);
+
+            if (count == 0)
+            {
+                image.enabled = false;
+            }
+            else
+            {
+                image.enabled = true;
+            }
         }
     }
 }

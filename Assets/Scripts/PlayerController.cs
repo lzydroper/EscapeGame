@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using Inventory;
 using UnityEngine;
 
 // 复制的别人的脚本
@@ -13,8 +14,8 @@ public class PlayerController : MonoBehaviour
     // Movement Settings:
     public float walkSpeed = 3f;
     public float runSpeed = 5f;
-    // public float jumpPower = 0f;
-    // public float gravity = 10f;
+    public float jumpPower = 0f;
+    public float gravity = 10f;
 
     // Camera Settings:
     public float lookSpeed = 2f;
@@ -48,6 +49,12 @@ public class PlayerController : MonoBehaviour
 
     CharacterController characterController;
 
+    public enum THROW_STATE { NONE, CHARGING, THROWING }
+    [Header("投射面板")] 
+    public THROW_STATE throwState = THROW_STATE.NONE;
+    public Transform throwPosition;
+    public float throwForceFactor = 0.2f;
+
     void Start()
     {
         // Ensure We Are Using The Character Controller Component:
@@ -71,23 +78,23 @@ public class PlayerController : MonoBehaviour
 
         float curSpeedX = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Vertical") : 0;
         float curSpeedY = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Horizontal") : 0;
-        // float movementDirectionY = moveDirection.y;
+        float movementDirectionY = moveDirection.y;
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
         // Jumping In Action:
-        // if (Input.GetButton("Jump") && canMove && characterController.isGrounded)
-        // {
-        //     moveDirection.y = jumpPower;
-        // }
-        // else
-        // {
-        //     moveDirection.y = movementDirectionY;
-        // }
-        //
-        // if (!characterController.isGrounded)
-        // {
-        //     moveDirection.y -= gravity * Time.deltaTime;
-        // }
+        if (Input.GetButton("Jump") && canMove && characterController.isGrounded)
+        {
+            moveDirection.y = jumpPower;
+        }
+        else
+        {
+            moveDirection.y = movementDirectionY;
+        }
+        
+        if (!characterController.isGrounded)
+        {
+            moveDirection.y -= gravity * Time.deltaTime;
+        }
 
         characterController.Move(moveDirection * Time.deltaTime);
 
@@ -107,23 +114,43 @@ public class PlayerController : MonoBehaviour
         }
 
         // Zooming In Action:
-        if (Input.GetButtonDown("Fire2"))
+        if (Input.GetMouseButtonDown(1))
         {
             isZoomed = true;
+
+            throwState = THROW_STATE.CHARGING;
         }
 
-        if (Input.GetButtonUp("Fire2"))
+        if (Input.GetMouseButtonUp(1))
         {
             isZoomed = false;
+            
+            throwState = (throwState == THROW_STATE.CHARGING) ? THROW_STATE.THROWING : THROW_STATE.NONE;
         }
 
         if (isZoomed)
         {
-            playerCam.GetComponent<Camera>().fieldOfView = Mathf.Lerp(playerCam.fieldOfView, ZoomFOV, Time.deltaTime * cameraZoomSmooth);
+            playerCam.fieldOfView = Mathf.Lerp(playerCam.fieldOfView, ZoomFOV, Time.deltaTime * cameraZoomSmooth);
         }
         else
         {
-            playerCam.GetComponent<Camera>().fieldOfView = Mathf.Lerp(playerCam.fieldOfView, initialFOV, Time.deltaTime * cameraZoomSmooth);
+            // 在这里投射当前物体
+            if (throwState == THROW_STATE.THROWING)
+            {
+                throwState = THROW_STATE.NONE;
+                Item itemInSlot = InventoryManager.I.GetSelectedItem();
+                if (itemInSlot is not null && itemInSlot.throwable && InventoryManager.I.UseSelectedItem())
+                {
+                    GameObject throwObject = Instantiate(itemInSlot.throwPrefab,
+                        throwPosition.position, throwPosition.rotation);
+                    Rigidbody rb = throwObject.GetComponent<Rigidbody>();
+                    float throwForce = throwForceFactor * (initialFOV - playerCam.fieldOfView);
+                    rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
+                    // Debug.Log("投射");
+                }
+            }
+            
+            playerCam.fieldOfView = Mathf.Lerp(playerCam.fieldOfView, initialFOV, Time.deltaTime * cameraZoomSmooth * 2);
         }
 
         // Play footstep sounds when walking
