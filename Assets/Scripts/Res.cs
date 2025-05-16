@@ -12,4 +12,5 @@ public class Res : MonoBehaviour
     public PlayerController playerController;
     public CharacterController playerCharacterController;
     public GameObject GrabUI;
+    public GameObject Toolbar;
 }

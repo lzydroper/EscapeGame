@@ -119,6 +119,7 @@ public class PlayerController : MonoBehaviour
             isZoomed = true;
 
             throwState = THROW_STATE.CHARGING;
+            Res.I.Toolbar.SetActive(false);
         }
 
         if (Input.GetMouseButtonUp(1))
@@ -126,6 +127,7 @@ public class PlayerController : MonoBehaviour
             isZoomed = false;
             
             throwState = (throwState == THROW_STATE.CHARGING) ? THROW_STATE.THROWING : THROW_STATE.NONE;
+            Res.I.Toolbar.SetActive(true);
         }
 
         if (isZoomed)
@@ -145,7 +147,7 @@ public class PlayerController : MonoBehaviour
                         throwPosition.position, throwPosition.rotation);
                     Rigidbody rb = throwObject.GetComponent<Rigidbody>();
                     float throwForce = throwForceFactor * (initialFOV - playerCam.fieldOfView);
-                    rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
+                    rb.AddForce(throwPosition.forward * throwForce, ForceMode.Impulse);
                     // Debug.Log("投射");
                 }
             }
