@@ -22,15 +22,16 @@ public class PlayerController : MonoBehaviour
     public float lookXLimit = 75f;
     public float cameraRotationSmooth = 5f;
 
-    // Ground Sounds:
+    [Header("脚步声面板")] 
+    public GameObject soundTrigger;
     // public AudioClip[] woodFootstepSounds;
     // public AudioClip[] tileFootstepSounds;
     // public AudioClip[] carpetFootstepSounds;
     // public Transform footstepAudioPosition;
     // public AudioSource audioSource;
 
-    // private bool isWalking = false;
-    // private bool isFootstepCoroutineRunning = false;
+    private bool isWalking = false;
+    private bool isFootstepCoroutineRunning = false;
     // private AudioClip[] currentFootstepSounds;
 
     Vector3 moveDirection = Vector3.zero;
@@ -38,11 +39,6 @@ public class PlayerController : MonoBehaviour
     float rotationY = 0;
 
     // Camera Zoom Settings:
-    public int ZoomFOV = 35;
-    public int initialFOV;
-    public float cameraZoomSmooth = 1;
-
-    private bool isZoomed = false;
 
     // Can The Player Move?:
     private bool canMove = true;
@@ -51,10 +47,16 @@ public class PlayerController : MonoBehaviour
 
     public enum THROW_STATE { NONE, CHARGING, THROWING }
     [Header("投射面板")] 
+    public int ZoomFOV = 35;
+    public int initialFOV;
+    public float cameraZoomSmooth = 1;
+
     public THROW_STATE throwState = THROW_STATE.NONE;
     public Transform throwPosition;
     public float throwForceFactor = 0.2f;
 
+    private bool isZoomed = false;
+    
     void Start()
     {
         // Ensure We Are Using The Character Controller Component:
@@ -66,6 +68,7 @@ public class PlayerController : MonoBehaviour
 
         // Initialize current footstep sounds to wood sounds by default
         // currentFootstepSounds = woodFootstepSounds;
+        soundTrigger.SetActive(false);
     }
 
     void Update()
@@ -156,15 +159,21 @@ public class PlayerController : MonoBehaviour
         }
 
         // Play footstep sounds when walking
-        // if ((curSpeedX != 0f || curSpeedY != 0f) && !isWalking && !isFootstepCoroutineRunning)
-        // {
-        //     isWalking = true;
-        //     StartCoroutine(PlayFootstepSounds(1.3f / (isRunning ? runSpeed : walkSpeed)));
-        // }
-        // else if (curSpeedX == 0f && curSpeedY == 0f)
-        // {
-        //     isWalking = false;
-        // }
+        if ((curSpeedX != 0f || curSpeedY != 0f) && !isWalking && !isFootstepCoroutineRunning)
+        {
+            isWalking = true;
+            // StartCoroutine(PlayFootstepSounds(1.3f / (isRunning ? runSpeed : walkSpeed)));
+            
+            // 开启脚步声检测
+            soundTrigger.SetActive(true);
+        }
+        else if (curSpeedX == 0f && curSpeedY == 0f)
+        {
+            isWalking = false;
+            
+            // 关闭脚步声检测
+            soundTrigger.SetActive(false);
+        }
     }
 
     // Play footstep sounds with a delay based on movement speed

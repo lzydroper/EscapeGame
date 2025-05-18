@@ -8,9 +8,13 @@ public class Res : MonoBehaviour
         I = this;
     }
 
+    [Header("主角相关")]
     public GameObject player;
     public PlayerController playerController;
     public CharacterController playerCharacterController;
+    [Header("UI相关")]
     public GameObject GrabUI;
     public GameObject Toolbar;
+    [Header("预制体")]
+    public GameObject SoundTriggerPrefab;
 }

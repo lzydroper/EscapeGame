@@ -15,6 +15,7 @@ namespace Inventory
         {
             slot = GetComponentInParent<InventorySlot>();
             RefreshCount();
+            image.sprite = item.sprite;
         }
         
         public int InitializeItem(Item newItem, int amount = 1)
