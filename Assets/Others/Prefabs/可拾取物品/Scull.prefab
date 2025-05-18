@@ -149,7 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundRange: 5
-  soundDuration: 0.5
+  soundDuration: 1
 --- !u!1 &1070695185317964
 GameObject:
   m_ObjectHideFlags: 0
