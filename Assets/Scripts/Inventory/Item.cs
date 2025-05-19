@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Inventory
 {
-    [CreateAssetMenu(fileName = "Item", menuName = "Scriptable Object", order = 0)]
+    [CreateAssetMenu(fileName = "Item", menuName = "Item", order = 0)]
     public class Item : ScriptableObject
     {
         public string itemName;

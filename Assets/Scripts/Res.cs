@@ -1,3 +1,4 @@
+using PauseMenu;
 using UnityEngine;
 
 public class Res : MonoBehaviour
@@ -17,4 +18,6 @@ public class Res : MonoBehaviour
     public GameObject Toolbar;
     [Header("预制体")]
     public GameObject SoundTriggerPrefab;
+    [Header("菜单")]
+    public CraftMenu craftMenu;
 }

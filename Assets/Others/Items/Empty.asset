@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: 
   itemDescribe: 
-  sprite: {fileID: 0}
+  sprite: {fileID: 985776910, guid: 8aa9ee02102892248976d3e59fa2e86d, type: 3}
   maxStacked: 0
   throwable: 0
   throwPrefab: {fileID: 0}

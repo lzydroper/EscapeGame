@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 /*
  * 改为用空物体占位
@@ -113,6 +114,46 @@ namespace Inventory
 
             // 第三步：返回剩余数量（说明已经没有空间了）
             return amount;
+        }
+
+        public int UseItem(Item item, int amount = 1)
+        {
+            foreach (InventoryItem itemInSlot in itemInSlots)
+            {
+                if (itemInSlot is not null && itemInSlot.item == item)
+                {
+                    int toUse = Mathf.Min(itemInSlot.count, amount);
+                    itemInSlot.ChangeItemCount(-toUse);
+                    amount -= toUse;
+                }
+            }
+            return amount;
+        }
+        
+        public bool TestAddItems(Item[] items, int[] amounts, int n)
+        {
+            // 该方法会尝试放入所有，并取消放入
+            // 尝试放入
+            bool result = true;
+            List<int> hadAdd = new List<int>(n);
+            int count = 0;
+            for (int i = 0; i < n; i++)
+            {
+                int left = AddItem(items[i], amounts[i]);
+                hadAdd.Add(amounts[i] - left);
+                count++;
+                if (left != 0)
+                {
+                    result = false;
+                    break;
+                }
+            }
+            // 取消放入
+            for (int i = 0; i < count; i++)
+            {
+                UseItem(items[i], hadAdd[i]);
+            }
+            return result;
         }
         
         // int SpawnItem(Item item, InventorySlot slot, int amount = 1)

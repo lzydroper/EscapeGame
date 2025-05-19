@@ -1,15 +1,22 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Inventory
 {
-    public class InventoryItem : MonoBehaviour
+    public class InventoryItem : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
     {
+        public enum POSITION { TOOLBAR, CRAFT_TABLE }
+
+        public POSITION position = POSITION.TOOLBAR;
         public InventorySlot slot;
         public Image image;
         public Text countText;
         public Item item;
         public int count = 1;
+        public GameObject nameDescribe;
+        public TMP_Text nameText;
         
         void Awake()
         {
@@ -52,15 +59,35 @@ namespace Inventory
         {
             countText.text = count.ToString();
             countText.gameObject.SetActive(count > 1);
+            string name_text = item.itemName;
+            if (count != 0)
+            {
+                name_text += " x" + count;
+            }
+            nameText.text = name_text;
+        }
 
-            if (count == 0)
+        // 在toolbar和craftTable间加减
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left &&
+                Res.I.craftMenu.ChangeItemPos(item, position))
             {
-                image.enabled = false;
+                ChangeItemCount(-1);
+                Res.I.craftMenu.updateResultItem();
+                // Debug.Log("-1");
             }
-            else
-            {
-                image.enabled = true;
-            }
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (item != InventoryManager.I.emptyItem)
+                nameDescribe.SetActive(true);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            nameDescribe.SetActive(false);
         }
     }
 }
