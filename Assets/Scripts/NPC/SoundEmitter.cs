@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace NPC
@@ -6,9 +7,20 @@ namespace NPC
     {
         public float soundRange = 5f;
         public float soundDuration = 0.5f;
+        public string soundSource;
+
+        private Rigidbody rb;
+
+        void Start()
+        {
+            rb = GetComponent<Rigidbody>();
+        }
 
         void OnCollisionEnter(Collision collision)
         {
+            // 速度太小就不要过多实例化误踢了
+            if (rb.velocity.magnitude < 5f) return;
+            
             Vector3 contactPoint = collision.contacts[0].point;
 
             GameObject soundTrigger = Instantiate(Res.I.SoundTriggerPrefab, contactPoint, Quaternion.identity);
@@ -19,6 +31,8 @@ namespace NPC
             {
                 trigger.SetRange(soundRange);
                 trigger.SetDuration(soundDuration);
+                // 默认使用GameObject的name，但是以防万一
+                trigger.SetSource(String.IsNullOrEmpty(soundSource) ? gameObject.name : soundSource);
             }
         }
 

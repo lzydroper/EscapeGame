@@ -9,6 +9,7 @@ namespace NPC
         public bool isTemp = true;     // 非临时会一直挂载在主角身上，不会销毁，而是开关enable
         public float range = 5f;
         public float duration = 0.5f;  // 声音存在时间
+        public string source;          // 声音来源，根据这个来播放音效
 
         public void SetRange(float soundRange)
         {
@@ -17,6 +18,10 @@ namespace NPC
         public void SetDuration(float soundDuration)
         {
             duration = soundDuration;
+        }
+        public void SetSource(string soundSource)
+        {
+            source = soundSource;
         }
 
         private void Start()
