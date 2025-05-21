@@ -447,7 +447,6 @@ GameObject:
   - component: {fileID: 480577407}
   - component: {fileID: 480577406}
   - component: {fileID: 480577409}
-  - component: {fileID: 480577410}
   m_Layer: 5
   m_Name: Image-Fadeout
   m_TagString: Untagged
@@ -542,40 +541,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 480577404}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Script: {fileID: 11500000, guid: c3b8bc3c6a9e63749b5d1866e240555d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Events:
-    m_Signals:
-    - {fileID: 11400000, guid: 26be44ecdc4ed824ea89201c6fda77ad, type: 2}
-    m_Events:
-    - m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 480577410}
-          m_TargetAssemblyTypeName: AnimationSignalReceiver, Assembly-CSharp
-          m_MethodName: ReceiveSignal
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: Fadeout
-            m_BoolArgument: 0
-          m_CallState: 2
---- !u!114 &480577410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 480577404}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b387408cc8af61f4da78cfa84c14df4a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nextImage: {fileID: 1322398686}
+  videoImage: {fileID: 1322398686}
 --- !u!1 &599719929
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,6 +1009,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1167975008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1167975011}
+  - component: {fileID: 1167975010}
+  - component: {fileID: 1167975009}
+  m_Layer: 0
+  m_Name: SignalReciveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1167975009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167975008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b387408cc8af61f4da78cfa84c14df4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FadeImage: {fileID: 480577407}
+--- !u!114 &1167975010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167975008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: 26be44ecdc4ed824ea89201c6fda77ad, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1167975009}
+          m_TargetAssemblyTypeName: AnimationSignalReceiver, Assembly-CSharp
+          m_MethodName: ReceiveSignal
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!4 &1167975011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167975008}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1027.0035, y: 504.18918, z: -36.714478}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1188975113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,7 +1126,7 @@ PlayableDirector:
   - key: {fileID: 8170654436405882726, guid: 52dd296546ae0a447a640744023f8ab0, type: 2}
     value: {fileID: 599719930}
   - key: {fileID: 1619647487064343095, guid: 52dd296546ae0a447a640744023f8ab0, type: 2}
-    value: {fileID: 480577409}
+    value: {fileID: 1167975010}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &1188975115
@@ -1117,7 +1162,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1322398684
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1145,7 +1190,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1322398683}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: d5a1da3865d1f0649887a9c42d9251d0, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: d34c12f6e79e6274a84eafca96788608, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -1592,3 +1637,4 @@ SceneRoots:
   - {fileID: 641851841}
   - {fileID: 6375530}
   - {fileID: 1188975115}
+  - {fileID: 1167975011}
