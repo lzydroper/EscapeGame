@@ -1,3 +1,4 @@
+using Inventory;
 using PauseMenu;
 using UnityEngine;
 
@@ -20,4 +21,6 @@ public class Res : MonoBehaviour
     public GameObject SoundTriggerPrefab;
     [Header("菜单")]
     public CraftMenu craftMenu;
+    [Header("彩蛋相关")] 
+    public Item Baba;
 }

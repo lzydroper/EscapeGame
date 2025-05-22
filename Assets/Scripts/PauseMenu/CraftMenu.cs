@@ -99,6 +99,9 @@ namespace PauseMenu
                 };
                 if (InventoryManager.I.TestAddItems(items, amounts, 3))
                 {
+                    if (recipe.result.itemName == "蛋挞")
+                        AudioManager.I.bgs_play(SoundBgs.baba_crafted);
+                    
                     // 测试成功，有空余位置，生成
                     craftingItems[0].ChangeItemCount(-recipe.amountA);
                     craftingItems[1].ChangeItemCount(-recipe.amountB);

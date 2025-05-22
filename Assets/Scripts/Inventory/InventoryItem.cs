@@ -68,11 +68,20 @@ namespace Inventory
         }
 
         // 在toolbar和craftTable间加减
+        private int baba_se_index;
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button == PointerEventData.InputButton.Left &&
                 Res.I.craftMenu.ChangeItemPos(item, position))
             {
+                if (item.itemName == "粑粑")
+                {
+                    SoundBgs click = baba_se_index == 0 ? SoundBgs.baba_click1 : SoundBgs.baba_click2;
+                    baba_se_index = (baba_se_index + 1) % 2;
+                    AudioManager.I.bgs_play(click);
+                    Debug.Log("baba click");
+                }
+                
                 ChangeItemCount(-1);
                 Res.I.craftMenu.updateResultItem();
                 // Debug.Log("-1");

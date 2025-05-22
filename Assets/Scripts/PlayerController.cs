@@ -123,6 +123,9 @@ public class PlayerController : MonoBehaviour
 
             throwState = THROW_STATE.CHARGING;
             Res.I.Toolbar.SetActive(false);
+            
+            if (InventoryManager.I.GetSelectedItem().itemName == "粑粑")
+                AudioManager.I.bgs_play(SoundBgs.baba_charging);
         }
 
         if (Input.GetMouseButtonUp(1))
@@ -144,7 +147,11 @@ public class PlayerController : MonoBehaviour
             {
                 throwState = THROW_STATE.NONE;
                 Item itemInSlot = InventoryManager.I.GetSelectedItem();
-                if (itemInSlot is not null && itemInSlot.throwable && InventoryManager.I.UseSelectedItem())
+                
+                if (itemInSlot.itemName == "粑粑")
+                    AudioManager.I.bgs_play(SoundBgs.baba_shooting);
+                
+                if (itemInSlot.throwable && InventoryManager.I.UseSelectedItem())
                 {
                     GameObject throwObject = Instantiate(itemInSlot.throwPrefab,
                         throwPosition.position, throwPosition.rotation);
