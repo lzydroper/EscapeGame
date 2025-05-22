@@ -23,7 +23,10 @@ namespace PauseMenu
 
         public virtual void Pause()
         {
-            if (isPaused) return;
+            if (isPaused || 
+                Res.I.menuState == MenuState.OPENING) 
+                return;
+            Res.I.menuState = MenuState.OPENING;
 
             Time.timeScale = 0f;
             isPaused = true;
@@ -40,7 +43,10 @@ namespace PauseMenu
 
         public virtual void Resume()
         {
-            if (!isPaused) return;
+            if (!isPaused ||
+                Res.I.menuState == MenuState.CLOSED) 
+                return;
+            Res.I.menuState = MenuState.CLOSED;
 
             Time.timeScale = 1f;
             isPaused = false;

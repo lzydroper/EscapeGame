@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3594638130092893739}
   - component: {fileID: 7104718131702247495}
   - component: {fileID: 3559975307262511383}
+  - component: {fileID: 5815616841893568976}
   m_Layer: 3
   m_Name: Baba
   m_TagString: Untagged
@@ -100,6 +101,21 @@ MonoBehaviour:
   inReach: 0
   itemToPickUp: {fileID: 11400000, guid: ba8aa509d33e49448affa333d9ce2a2a, type: 2}
   amount: 1
+--- !u!114 &5815616841893568976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069128690691037443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34c863413eea4fba976454a738b4333c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  soundRange: 5
+  soundDuration: 5
+  soundSource: "\u7C91\u7C91"
 --- !u!1001 &3251915483071440121
 PrefabInstance:
   m_ObjectHideFlags: 0

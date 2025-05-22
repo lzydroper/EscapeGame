@@ -15,6 +15,7 @@ public enum SoundBgs
     baba_click1,
     baba_click2,
     baba_crafted,
+    baba_used,
 }
 
 [System.Serializable]

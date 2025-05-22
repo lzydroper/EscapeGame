@@ -18,3 +18,19 @@ MonoBehaviour:
   maxStacked: 99
   throwable: 0
   throwPrefab: {fileID: 0}
+  usable: 1
+  onUse:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9141639117429521532, guid: 2a25cbcc30c0fb0458a0b35298407fac, type: 3}
+        m_TargetAssemblyTypeName: Inventory.OnUseEffect, Assembly-CSharp
+        m_MethodName: useDanta
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2

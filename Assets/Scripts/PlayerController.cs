@@ -73,6 +73,14 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // 按下R键尝试使用当前物品
+        if (Input.GetKey(KeyCode.R) &&
+            InventoryManager.I.GetSelectedItem().usable &&
+            Res.I.menuState == MenuState.CLOSED)
+        {
+            InventoryManager.I.UseSelectedItem();
+        }
+        
         // Walking/Running In Action:
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);

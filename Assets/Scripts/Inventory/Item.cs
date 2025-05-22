@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Inventory
 {
@@ -12,5 +13,8 @@ namespace Inventory
         
         public bool throwable = false;
         public GameObject throwPrefab;
+        
+        public bool usable = false;
+        public UnityEvent onUse;
     }
 }

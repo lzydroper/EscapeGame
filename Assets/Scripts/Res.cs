@@ -2,6 +2,11 @@ using Inventory;
 using PauseMenu;
 using UnityEngine;
 
+public enum MenuState
+{
+    OPENING,
+    CLOSED
+}
 public class Res : MonoBehaviour
 {
     public static Res I;
@@ -14,13 +19,14 @@ public class Res : MonoBehaviour
     public GameObject player;
     public PlayerController playerController;
     public CharacterController playerCharacterController;
-    [Header("UI相关")]
+    [Header("UI相关")] 
+    public GameObject Mask;
+    public GameObject HUDMain;
     public GameObject GrabUI;
     public GameObject Toolbar;
     [Header("预制体")]
     public GameObject SoundTriggerPrefab;
     [Header("菜单")]
     public CraftMenu craftMenu;
-    [Header("彩蛋相关")] 
-    public Item Baba;
+    public MenuState menuState = MenuState.CLOSED;
 }

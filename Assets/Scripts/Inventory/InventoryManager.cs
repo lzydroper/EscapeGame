@@ -39,7 +39,8 @@ namespace Inventory
         {
             if (Input.inputString is not null &&
                 int.TryParse(Input.inputString, out int number) &&
-                number >= 1 && number <= maxSelectedSlots)
+                number >= 1 && number <= maxSelectedSlots &&
+                Res.I.menuState == MenuState.CLOSED)
             {
                 ChangeSelectedSlot(number - 1);
             }
@@ -168,12 +169,31 @@ namespace Inventory
             // return itemInSlot?.item;
             return itemInSlots[selectedSlotIndex].item;
         }
+
+        public InventoryItem GetSelectedIItem()
+        {
+            return itemInSlots[selectedSlotIndex];
+        }
+
+        public int GetSelectedItemCount()
+        {
+            return itemInSlots[selectedSlotIndex].count;
+        }
         
         public bool UseSelectedItem(int amount = 1)
         {
             InventoryItem itemInSlot = itemInSlots[selectedSlotIndex];
-            if (itemInSlot is not null)
+            Item itemToUse = itemInSlot?.item;
+            if (itemInSlot is not null && itemToUse != emptyItem)
             {
+                if (itemToUse.itemName == "蛋挞")
+                    AudioManager.I.bgs_play(SoundBgs.baba_used);
+
+                if (itemToUse.usable)
+                {
+                    itemToUse.onUse.Invoke();
+                }
+                
                 return itemInSlot.ChangeItemCount(-amount);
             }
             return false;
