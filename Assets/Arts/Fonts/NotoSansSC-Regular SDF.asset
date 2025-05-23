@@ -65,8 +65,7 @@ MonoBehaviour:
   materialHashCode: -1970081469
   m_Version: 1.1.0
   m_SourceFontFileGUID: d2217dc04931e9a4ea80f22577391950
-  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: d2217dc04931e9a4ea80f22577391950,
-    type: 3}
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: d2217dc04931e9a4ea80f22577391950, type: 3}
   m_SourceFontFile: {fileID: 0}
   m_AtlasPopulationMode: 0
   m_FaceInfo:
@@ -167396,7 +167395,7 @@ MonoBehaviour:
   normalSpacingOffset: 0
   boldStyle: 0.75
   boldSpacing: 7
-  italicStyle: 35
+  italicStyle: 15
   tabSize: 10
 --- !u!21 &2979193228837331801
 Material:

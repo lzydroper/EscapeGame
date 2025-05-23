@@ -75,7 +75,6 @@ namespace Dialog
                             {
                                 string soundName = soundMatch.Groups[1].Value;
                                 dialog.soundEffect = Resources.Load<AudioClip>("Sounds/" + soundName);
-                                Debug.Log(dialog.soundEffect);
                                 dialog.content = dialog.content.Replace(soundMatch.Value, "").Trim();//删除音效标记
                             }
 
