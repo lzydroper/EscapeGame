@@ -1,8 +1,5 @@
 using UnityEngine;
-using UnityEngine.Playables;
-using UnityEngine.Timeline;
 using UnityEngine.UI;
-
 //负责接收timeline中运行到特定的时间发送的信号，接收到信号后画面淡出并启动背景视频的播放
 public class AnimationSignalReceiver : MonoBehaviour
 {

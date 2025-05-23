@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
@@ -12,9 +13,13 @@ using UnityEngine.UI;
  */
 namespace Dialog
 {
+    [RequireComponent(typeof(AudioSource))]
     public class DialogueManager : MonoBehaviour
     {
         public static DialogueManager I;
+        private AudioSource audioSource;
+        public Animator[] Animators;
+        
         void Awake()
         {
             I = this;
@@ -53,7 +58,8 @@ namespace Dialog
         {
             OnDialoguePlayed?.Invoke();
             isPlaying = true;
-            _dialogueBox.SetActive(true);
+            _dialogueBox.gameObject.SetActive(true);
+            Debug.Log("开始对话");
             NextPage();
         }
 
@@ -62,11 +68,41 @@ namespace Dialog
             OnDialogueFinished?.Invoke();
             isPlaying = false;
             _dialogueBox.SetActive(false);
-            StopCoroutine(ShowDialogueAnimation());
+            // 停止所有活跃协程
+            foreach (var coroutine in activeCoroutines)
+            {
+                if (coroutine != null)
+                    StopCoroutine(coroutine);
+            }
         }
 
         IEnumerator ShowDialogueAnimation()
         {
+            // 获取当前对话
+            var currentDialog = curDialogue.dialogs[curIndex];
+
+            // 播放音效（如果有）
+            if (currentDialog.soundEffect != null)
+            {
+                // 确保有AudioSource组件
+                if (audioSource == null)
+                {
+                    audioSource = gameObject.GetComponent<AudioSource>();
+                }
+                var coroutine = StartCoroutine(FadeAndPlay(currentDialog.soundEffect, 1f));
+                activeCoroutines.Add(coroutine);
+                Debug.Log("正在播放: " + currentDialog.soundEffect.name);
+
+            }
+
+            // 触发动画（如果有）
+            if (!string.IsNullOrEmpty(currentDialog.animationTrigger))
+            {
+                var coroutine=StartCoroutine(TriggerAnimation(currentDialog.animationTrigger));
+                activeCoroutines.Add(coroutine);
+                Debug.Log("触发动画: " + currentDialog.animationTrigger);
+            }
+
             // 逐字显示当前content
             isAnimating = true;
             _content.text = "";
@@ -87,6 +123,50 @@ namespace Dialog
             }
         }
 
+        IEnumerator FadeAndPlay(AudioClip newClip, float fadeTime = 0.5f)
+        {
+            if (audioSource == null || newClip == null) yield break;
+            // 淡出当前音频
+            if (audioSource.isPlaying)
+            {
+                float startVolume = audioSource.volume;
+                while (audioSource.volume > 0)
+                {
+                    audioSource.volume -= startVolume * Time.deltaTime / fadeTime;
+                    yield return null;
+                }
+                audioSource.Stop();
+                audioSource.volume = startVolume;
+            }
+
+            // 播放新音频
+            audioSource.PlayOneShot(newClip);
+        }
+        IEnumerator TriggerAnimation(string triggerName)
+        {
+            foreach (var animator in Animators)
+            {
+                if (animator == null)
+                {
+                    Debug.LogWarning("动画控制器为空");
+                    continue;
+                }
+
+                // 仅遍历Trigger类型的参数
+                foreach (var param in animator.parameters)
+                {
+                    if (param.type != AnimatorControllerParameterType.Trigger) continue;
+                    if (param.name == triggerName)
+                    {
+                        animator.SetTrigger(triggerName);
+                        break; // 找到后立即停止遍历参数
+                    }
+                }
+
+                yield return null;
+            }
+        }
+
         void NextPage()
         {
             curIndex++;
@@ -97,6 +177,7 @@ namespace Dialog
             }
             // 设置名字和头像
             string _name_ = curDialogue.dialogs[curIndex]._name;
+
             _name.text = Regex.Replace(_name_, "（.*?）", "");
             if (curDialogue.sprites.TryGetValue(_name_, out Sprite _sprite_))
             {
@@ -108,12 +189,13 @@ namespace Dialog
                 _avatar.gameObject.SetActive(false);
             }
 
-            StartCoroutine(ShowDialogueAnimation());
+            var coroutine=StartCoroutine(ShowDialogueAnimation());
+            activeCoroutines.Add(coroutine);
         }
 
         private void Start()
         {
-            _dialogueBox.SetActive(false);
+            //_dialogueBox.SetActive(false);
         }
 
         void Update()
@@ -142,5 +224,6 @@ namespace Dialog
         }
 
         [SerializeField] private bool isDebugMode;
+        private List<Coroutine> activeCoroutines = new List<Coroutine>();
     }
 }
