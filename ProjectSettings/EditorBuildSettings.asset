@@ -4,5 +4,14 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Others/Scenes/GameStart.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Others/Scenes/Office.unity
+    guid: b5b2f940928409f4bbb2bbda8a05f9ce
+  - enabled: 1
+    path: Assets/Others/Scenes/Dungeon.unity
+    guid: 736c172fcfebd2e44b9315e7301399d4
   m_configObjects: {}

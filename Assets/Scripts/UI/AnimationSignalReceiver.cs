@@ -7,13 +7,15 @@ public class AnimationSignalReceiver : MonoBehaviour
     private bool receivedSignal;
     private bool isFaded;
     public Image FadeImage;
-
+    public CanvasGroup canvasGroup;
     void Start()
     {
         animator = FadeImage.GetComponent<Animator>();
         receivedSignal = false;
         isFaded = false;//限制只淡出一次
         FadeImage.gameObject.SetActive(true);
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
     }
     public void ReceiveSignal()//如果接受到timeline中发送的信号，则开始检测屏幕是否有按键输入，有则触发淡出动画
     {
@@ -25,7 +27,9 @@ public class AnimationSignalReceiver : MonoBehaviour
         {
             animator.SetTrigger("FadeOut");
             Debug.Log("淡出");
-            isFaded=true;
+            canvasGroup.interactable = false;
+            canvasGroup.blocksRaycasts = false;
+            isFaded =true;
         }
     }
 
