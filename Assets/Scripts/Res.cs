@@ -20,7 +20,6 @@ public class Res : MonoBehaviour
     public PlayerController playerController;
     public CharacterController playerCharacterController;
     [Header("UI相关")] 
-    public GameObject Mask;
     public GameObject HUDMain;
     public GameObject GrabUI;
     public GameObject Toolbar;

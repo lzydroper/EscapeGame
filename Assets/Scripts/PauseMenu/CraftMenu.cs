@@ -121,12 +121,10 @@ namespace PauseMenu
         
         protected override void ShowPauseUI()
         {
-            Res.I.Mask.SetActive(true);
         }
 
         protected override void HidePauseUI()
         {
-            Res.I.Mask.SetActive(false);
         }
 
         protected override void OnPause()
