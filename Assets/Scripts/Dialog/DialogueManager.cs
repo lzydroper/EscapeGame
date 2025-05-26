@@ -17,7 +17,7 @@ namespace Dialog
     public class DialogueManager : MonoBehaviour
     {
         public static DialogueManager I;
-        private AudioSource audioSource;
+        public AudioSource audioSource;     // 后面换成玩家身上的audioSource
         public Animator[] Animators;
         
         void Awake()

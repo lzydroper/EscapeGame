@@ -104,5 +104,7 @@ public class ProcessController : MonoBehaviour
         {
             videoPlayer.loopPointReached -= OnVideoEnd;
         }
+
+        DialogueManager.OnDialogueFinished -= OnDialogEnd;  // ∑¿÷π“‚Õ‚
     }
 }
