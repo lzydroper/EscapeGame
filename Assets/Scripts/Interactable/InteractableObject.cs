@@ -7,7 +7,10 @@ namespace Interactable
         [Header("基本")]
         public GameObject InteractUI;
         public Outline outline;
+        [HideInInspector]//防止乱点
         public bool inReach;
+        [HideInInspector]
+        public static bool isAnyInteractionInProgress = false; // 添加静态锁变量
 
         void Start()
         {
@@ -24,6 +27,7 @@ namespace Interactable
                 outline.OutlineWidth = 5f;
             }
             outline.enabled = false;
+            inReach = false;
         }
 
         void OnTriggerEnter(Collider other)
@@ -51,10 +55,34 @@ namespace Interactable
             {
                 InteractUI.SetActive(false);
                 
-                Interact();
+                StartInteract();
             }
         }
-        
+
+        protected void StartInteract()//改为设置交互锁确保每次只和一个对象交互
+        {
+            if (isAnyInteractionInProgress) return;
+
+            isAnyInteractionInProgress = true;
+
+            try
+            {
+                // 实际的交互逻辑
+                Interact();
+            }
+            finally
+            {
+                // 确保锁一定会被释放
+                isAnyInteractionInProgress = false;
+            }
+        }
+
         protected abstract void Interact();
+
+        // 添加一个方法允许子类手动释放锁
+        protected void ReleaseInteractionLock()
+        {
+            isAnyInteractionInProgress = false;
+        }
     }
 }

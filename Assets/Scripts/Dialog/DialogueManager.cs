@@ -63,7 +63,7 @@ namespace Dialog
             NextPage();
             
             // 限制玩家操作（但感觉直接disable更好？）
-            Res.I.playerController.LockAll();
+            //Res.I.playerController.LockAll();
         }
 
         public void StopDialogue()
@@ -79,7 +79,7 @@ namespace Dialog
             }
             
             // 解锁玩家操作
-            Res.I.playerController.UnlockAll();
+            //Res.I.playerController.UnlockAll();
         }
 
         IEnumerator ShowDialogueAnimation()
