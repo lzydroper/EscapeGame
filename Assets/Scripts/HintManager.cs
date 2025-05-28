@@ -8,7 +8,7 @@ using UnityEngine.Serialization;
 /*
  * 提示系统，ai写的
  */
-public class HintUI : MonoBehaviour
+public class HintManager : MonoBehaviour
 {
     private struct HintData
     {
@@ -26,7 +26,7 @@ public class HintUI : MonoBehaviour
         }
     }
     
-    public static HintUI I;
+    public static HintManager I;
     void Awake()
     {
         I = this;

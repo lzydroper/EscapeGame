@@ -172,7 +172,7 @@ public class TimeManager : MonoBehaviour
         Debug.Log("应用时间惩罚。跳转到本日结束。");
         timePeriod = TimePeriod.Night; // 确保我们在当前日的夜晚时间段
         secondsInPeriod = secondsPerPeriod - secondsBeforeNextDay; // 将时间设置到夜晚即将结束的时刻
-        triggerInPeriod = true; // 假设警告已经触发过了
+        // triggerInPeriod = true; // 假设警告已经触发过了
 
         // 下一个Update周期会自动触发AdvancePeriod()并开始新的一天。
         // 这里不需要直接调用StartNewPeriod()，因为Update会自然处理。

@@ -42,6 +42,8 @@ public class PlayerController : MonoBehaviour
 
     // Can The Player Move?:
     private bool canMove = true;
+    private bool canRotate = true;
+    private bool canZoom = true;
 
     CharacterController characterController;
 
@@ -110,7 +112,7 @@ public class PlayerController : MonoBehaviour
         characterController.Move(moveDirection * Time.deltaTime);
 
         // Camera Movement In Action:
-        if (canMove)
+        if (canRotate)
         {
             rotationX -= Input.GetAxis("Mouse Y") * lookSpeed;
             rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
@@ -125,7 +127,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // Zooming In Action:
-        if (Input.GetMouseButtonDown(1))
+        if (canZoom && Input.GetMouseButtonDown(1))
         {
             isZoomed = true;
 
@@ -231,4 +233,70 @@ public class PlayerController : MonoBehaviour
     //         currentFootstepSounds = carpetFootstepSounds;
     //     }
     // }
+
+    // // 用于碰撞检测，characterController只能检测Move时的碰撞
+    // void OnControllerColliderHit(ControllerColliderHit hit) 
+    // {
+    //     // Debug.Log("撞到了：" + hit.collider.name);
+    //     if (hit.gameObject.name == "狱卒")
+    //     {
+    //         Debug.Log("玩家碰上狱卒！");
+    //         hit.collider.SendMessage("OnHitByPlayer", SendMessageOptions.DontRequireReceiver);
+    //     }
+    // }
+    
+    // 用于死掉
+    public void Die()
+    {
+        Debug.Log("你，死了~");
+        TimeManager.I.SkipToEndOfDay();
+        Teleport();
+    }
+    // 用于传送
+    public void Teleport(Transform target = null)
+    {
+        if (target is null)
+            target = Res.I.playerResetTransform;
+        
+        characterController.enabled = false;
+        transform.SetPositionAndRotation(target.position, target.rotation);
+        characterController.enabled = true;
+    }
+    // 用于调整是否可移动，可转视角，可投掷
+    public void LockAll()
+    {
+        canMove = false;
+        canRotate = false;
+        canZoom = false;
+    }
+    public void UnlockAll()
+    {
+        canMove = true;
+        canRotate = true;
+        canZoom = false;
+    }
+    public void LockMove()
+    {
+        canMove = false;
+    }
+    public void UnlockMove()
+    {
+        canMove = true;
+    }
+    public void LockRotate()
+    {
+        canRotate = false;
+    }
+    public void UnlockRotate()
+    {
+        canRotate = true;
+    }
+    public void LockZoom()
+    {
+        canZoom = false;
+    }
+    public void UnlockZoom()
+    {
+        canZoom = true;
+    }
 }

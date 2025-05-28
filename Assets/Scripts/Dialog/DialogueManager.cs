@@ -61,6 +61,9 @@ namespace Dialog
             _dialogueBox.gameObject.SetActive(true);
             Debug.Log("开始对话");
             NextPage();
+            
+            // 限制玩家操作（但感觉直接disable更好？）
+            Res.I.playerController.LockAll();
         }
 
         public void StopDialogue()
@@ -74,6 +77,9 @@ namespace Dialog
                 if (coroutine != null)
                     StopCoroutine(coroutine);
             }
+            
+            // 解锁玩家操作
+            Res.I.playerController.UnlockAll();
         }
 
         IEnumerator ShowDialogueAnimation()

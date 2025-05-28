@@ -71,27 +71,27 @@ namespace Scenario
 
         private void Movement()
         {
-            HintUI.I.ShowHint("按下“W”，“S”，“A”，“D”进行移动", true);
+            HintManager.I.ShowHint("按下“W”，“S”，“A”，“D”进行移动", true);
         }
         private void Shift()
         {
-            HintUI.I.StopRemain();
-            HintUI.I.ShowHint("移动的同时，按下“Shift”可以进行跑步", true);
+            HintManager.I.StopRemain();
+            HintManager.I.ShowHint("移动的同时，按下“Shift”可以进行跑步", true);
         }
         private void Jump()
         {
-            HintUI.I.StopRemain();
-            HintUI.I.ShowHint("按下“空格”进行跳跃", true);
+            HintManager.I.StopRemain();
+            HintManager.I.ShowHint("按下“空格”进行跳跃", true);
         }
         private void Interact()
         {
-            HintUI.I.StopRemain();
-            HintUI.I.ShowHint("靠近可交互物体时，按下“E”可与其进行交互，尝试去交互地上的骷髅头吧", true);
+            HintManager.I.StopRemain();
+            HintManager.I.ShowHint("靠近可交互物体时，按下“E”可与其进行交互，尝试去交互地上的骷髅头吧", true);
         }
         private void Qheck()
         {
-            HintUI.I.StopRemain();
-            HintUI.I.ShowHint("鼠标滚动到想要检视的物体，按下“Q”可检视该物体", true);
+            HintManager.I.StopRemain();
+            HintManager.I.ShowHint("鼠标滚动到想要检视的物体，按下“Q”可检视该物体", true);
         }
     }
 }

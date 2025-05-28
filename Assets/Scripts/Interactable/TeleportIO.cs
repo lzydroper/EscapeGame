@@ -8,9 +8,7 @@ namespace Interactable
         public Transform target;
         protected override void Interact()
         {
-            Res.I.playerCharacterController.enabled = false;
-            Res.I.player.transform.SetPositionAndRotation(target.position, target.rotation);
-            Res.I.playerCharacterController.enabled = true;
+            Res.I.playerController.Teleport(target);
         }
     }
 }

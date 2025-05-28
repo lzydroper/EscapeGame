@@ -12,7 +12,8 @@ namespace NPC
         Patrol,
         Chase,
         ReturnToPatrol,
-        Investigate
+        Investigate,
+        Animate
     }
     
     public enum AIInvestigatePhase
@@ -116,6 +117,9 @@ namespace NPC
                 case AIState.Investigate:
                     CheckInvestigateTransitions(); // 检查高优先级中断
                     if (currentState == previousState) InvestigateBehavior(); // 仅当状态未改变时执行调查行为
+                    break;
+                case AIState.Animate:
+                    if (currentState == previousState) AnimateBehavior(); // 仅当状态未改变时执行调查行为
                     break;
             }
         }
@@ -277,6 +281,12 @@ namespace NPC
                     }
                     break;
             }
+        }
+
+        void AnimateBehavior()
+        {
+            // 用来播动画啥的，还没想好
+            agent.isStopped = true;
         }
 
         // --- 状态转换检查函数 ---
@@ -474,6 +484,20 @@ namespace NPC
             }
             // 如果 stop 为 false，可以考虑是否清除 forceStopRequested，
             // 但通常这个函数只用于触发停止。
+        }
+        
+        // 与玩家发生碰
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.gameObject.CompareTag("Player"))
+            {
+                Debug.Log("逮捕玩家");
+            
+                // ChangeState(AIState.Animate);
+                HintManager.I.ShowHint("<color=red>你被抓住了！</color>");
+                Res.I.playerController.Die();
+                // 理论上动画播完后自动取消animate状态，但是现在没有animate
+            }
         }
     }
 }

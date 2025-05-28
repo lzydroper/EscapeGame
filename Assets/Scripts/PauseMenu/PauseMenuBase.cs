@@ -19,6 +19,9 @@ namespace PauseMenu
                 else
                     Pause();
             }
+            
+            if (isPaused && Input.GetKeyDown(KeyCode.Escape))
+                Resume();
         }
 
         public virtual void Pause()
@@ -31,14 +34,11 @@ namespace PauseMenu
             Time.timeScale = 0f;
             isPaused = true;
 
+            pauseMenu.SetActive(true);
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             ShowPauseUI();
             OnPause();
-            pauseMenu.SetActive(true);
-
-            // 可选：暂停音频
-            AudioListener.pause = true;
         }
 
         public virtual void Resume()
@@ -51,14 +51,11 @@ namespace PauseMenu
             Time.timeScale = 1f;
             isPaused = false;
 
+            pauseMenu.SetActive(false);
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             HidePauseUI();
             OnResume();
-            pauseMenu.SetActive(false);
-
-            // 可选：恢复音频
-            AudioListener.pause = false;
         }
 
         protected abstract void ShowPauseUI();

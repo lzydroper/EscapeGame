@@ -17,6 +17,7 @@ public class Res : MonoBehaviour
 
     [Header("主角相关")]
     public GameObject player;
+    public Transform playerResetTransform;
     public PlayerController playerController;
     public CharacterController playerCharacterController;
     [Header("UI相关")] 
