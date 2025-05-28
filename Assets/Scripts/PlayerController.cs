@@ -176,13 +176,16 @@ public class PlayerController : MonoBehaviour
         }
 
         // Play footstep sounds when walking
-        if ((curSpeedX != 0f || curSpeedY != 0f) && !isWalking && !isFootstepCoroutineRunning)
+        if (curSpeedX != 0f || curSpeedY != 0f)
         {
-            isWalking = true;
-            // StartCoroutine(PlayFootstepSounds(1.3f / (isRunning ? runSpeed : walkSpeed)));
+            if (!isWalking && !isFootstepCoroutineRunning)
+            {
+                isWalking = true;
+                // StartCoroutine(PlayFootstepSounds(1.3f / (isRunning ? runSpeed : walkSpeed)));
+            }
             
             // 开启脚步声检测
-            soundTrigger.SetActive(true);
+            soundTrigger.SetActive(isRunning);
         }
         else if (curSpeedX == 0f && curSpeedY == 0f)
         {
