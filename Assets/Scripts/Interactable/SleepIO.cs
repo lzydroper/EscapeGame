@@ -8,6 +8,13 @@ namespace Interactable
 {
     public class SleepIO : InteractableObject
     {
+        [Header("睡觉设置")]
+        public float sleepTime = 5f;
+        protected override void StartAddon()
+        {
+            isAutoRelease = true;
+        }
+
         public Vector3 orinPosition;
         public Quaternion orinRotation;
         public Transform sleepPosition;
@@ -44,13 +51,20 @@ namespace Interactable
             orinPosition = Res.I.player.transform.position;
             orinRotation = Res.I.player.transform.rotation;
             // 跳跃到睡觉位置并限制移动
-            Res.I.playerController.Teleport(sleepPosition);
-            Res.I.playerController.LockAll();       // 让他乱动太麻烦了，直接锁住吧
+            Res.I.playerController.ChangePosture(
+                Res.I.sleepCamera, sleepPosition.parent, Res.I.sleepCamera.gameObject);
+            
+            Res.I.playerController.LockMove();
+            Res.I.playerController.LockZoom();
             // 执行黑屏之类的效果
-            yield return ScreenFader.I.FadeOut(2.5f);
+            yield return ScreenFader.I.FadeOut(sleepTime);
             // 跳到第二天并回到原位置
             TimeManager.I.SkipToNextDay();
+            Res.I.playerController.ChangePosture(Res.I.playerCamera);
             Res.I.playerController.Teleport(orinPosition, orinRotation);
+            Res.I.sleepCamera.enabled = false;
+            Res.I.playerCamera.enabled = true;
+            
             Res.I.playerController.UnlockAll();
             
             yield return ScreenFader.I.FadeIn();

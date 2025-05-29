@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     public float gravity = 10f;
 
     // Camera Settings:
+    public GameObject RotateGameObject;
     public float lookSpeed = 2f;
     public float lookXLimit = 75f;
     public float cameraRotationSmooth = 5f;
@@ -72,6 +73,8 @@ public class PlayerController : MonoBehaviour
         // Initialize current footstep sounds to wood sounds by default
         // currentFootstepSounds = woodFootstepSounds;
         soundTrigger.SetActive(false);
+
+        RotateGameObject = gameObject;
     }
 
     void Update()
@@ -122,16 +125,15 @@ public class PlayerController : MonoBehaviour
         // Camera Movement In Action:
         if (canRotate)
         {
+            // 上下
             rotationX -= Input.GetAxis("Mouse Y") * lookSpeed;
             rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
+            Quaternion targetRotationX = Quaternion.Euler(rotationX, 0, 0);
+            playerCam.transform.localRotation = Quaternion.Slerp(playerCam.transform.localRotation, targetRotationX, Time.deltaTime * cameraRotationSmooth);
 
             rotationY += Input.GetAxis("Mouse X") * lookSpeed;
-
-            Quaternion targetRotationX = Quaternion.Euler(rotationX, 0, 0);
-            Quaternion targetRotationY = Quaternion.Euler(0, rotationY, 0);
-
-            playerCam.transform.localRotation = Quaternion.Slerp(playerCam.transform.localRotation, targetRotationX, Time.deltaTime * cameraRotationSmooth);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotationY, Time.deltaTime * cameraRotationSmooth);
+            Quaternion targetRotationY = Quaternion.Euler(RotateGameObject.transform.localEulerAngles.x, rotationY, RotateGameObject.transform.localEulerAngles.z);
+            RotateGameObject.transform.localRotation = Quaternion.Slerp(RotateGameObject.transform.localRotation, targetRotationY, Time.deltaTime * cameraRotationSmooth);
         }
 
         // Zooming In Action:
@@ -269,15 +271,49 @@ public class PlayerController : MonoBehaviour
         if (target is null)
             target = Res.I.playerResetTransform;
         
-        characterController.enabled = false;
-        transform.SetPositionAndRotation(target.position, target.rotation);
-        characterController.enabled = true;
+        Teleport(target.position, target.rotation);
     }
     public void Teleport(Vector3 position, Quaternion rotation)
     {
         characterController.enabled = false;
         transform.SetPositionAndRotation(position, rotation);
         characterController.enabled = true;
+    }
+
+    public void ChangePosture(Camera newCamera, Transform newParent = null, GameObject newPosture = null)
+    {
+        playerCam.enabled = false;
+        playerCam = newCamera;
+        playerCam.enabled = true;
+        
+        transform.SetParent(newParent);
+        characterController.enabled = false;
+        transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        playerCam.transform.localRotation = Quaternion.identity; // 重置相机相对于身体的局部旋转
+        rotationX = 0f;
+        characterController.enabled = true;
+        
+        if (newPosture == null)
+            newPosture = gameObject;
+        RotateGameObject = newPosture;
+    }
+    public void SleepMode(Transform parent)
+    {
+        transform.SetParent(parent);
+        characterController.enabled = false;
+        transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        playerCam.transform.localRotation = Quaternion.identity; // 重置相机相对于身体的局部旋转
+        rotationX = 0f;
+        characterController.enabled = true;
+    }
+    public void SetRotationObject(GameObject target)
+    {
+        RotateGameObject = target;
+    }
+    // 切换摄像机
+    public void SetCamera(Camera newCamera)
+    {
+        playerCam = newCamera;
     }
     // 用于调整是否可移动，可转视角，可投掷
     public void LockAll()

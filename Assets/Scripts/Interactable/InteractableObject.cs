@@ -12,6 +12,8 @@ namespace Interactable
         [HideInInspector]
         public static bool isAnyInteractionInProgress = false; // 添加静态锁变量
         public static bool isOvered = true;//避免提前释放锁
+        [SerializeField] protected bool isAutoRelease = false;
+        
         void Start()
         {
             if (InteractUI == null)
@@ -28,7 +30,11 @@ namespace Interactable
             }
             outline.enabled = false;
             inReach = false;
+            
+            StartAddon();
         }
+        
+        protected virtual void StartAddon() {}
 
         void OnTriggerEnter(Collider other)
         {
@@ -75,6 +81,8 @@ namespace Interactable
             {
                 // 确保锁一定会被释放
                 if(isOvered) isAnyInteractionInProgress = false;
+                // 添加可选自动释放锁
+                if (isAutoRelease) isAnyInteractionInProgress = false;
             }
         }
 

@@ -17,6 +17,8 @@ public class Res : MonoBehaviour
 
     [Header("主角相关")]
     public GameObject player;
+    public Camera playerCamera;
+    public Camera sleepCamera;
     public Transform playerResetTransform;
     public PlayerController playerController;
     public CharacterController playerCharacterController;
