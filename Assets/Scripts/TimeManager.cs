@@ -184,10 +184,16 @@ public class TimeManager : MonoBehaviour
     /// </summary>
     public void SkipToNextDay()
     {
-        Debug.Log("时间调到第二天");
+        // Debug.Log("时间调到第二天");
         timePeriod = TimePeriod.Night; // 确保我们在当前日的夜晚时间段
         secondsInPeriod = secondsPerPeriod - 0.25f; // 保证差不多可以触发来到第二天的通知
         triggerInPeriod = true; // 假设警告已经触发过了
+    }
+    
+    [ContextMenu("跳跃至下一时段")]
+    public void SkipToNextPeriod()
+    {
+        AdvancePeriod();
     }
 
     /// <summary>

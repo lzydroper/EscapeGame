@@ -14,6 +14,7 @@ public class PlayerController : MonoBehaviour
     // Movement Settings:
     public float walkSpeed = 3f;
     public float runSpeed = 5f;
+    public float creepSpeed = 1f;
     public float jumpPower = 0f;
     public float gravity = 10f;
 
@@ -88,9 +89,16 @@ public class PlayerController : MonoBehaviour
         Vector3 right = transform.TransformDirection(Vector3.right);
 
         bool isRunning = Input.GetKey(KeyCode.LeftShift);
+        bool isCreeping = Input.GetKey(KeyCode.LeftControl);
 
-        float curSpeedX = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Vertical") : 0;
-        float curSpeedY = canMove ? (isRunning ? runSpeed : walkSpeed) * Input.GetAxis("Horizontal") : 0;
+        float moveSpeed = walkSpeed;
+        if (isCreeping)     // 蹲伏优先级最高
+            moveSpeed = creepSpeed;
+        else if (isRunning)
+            moveSpeed = runSpeed;
+
+        float curSpeedX = canMove ? moveSpeed * Input.GetAxis("Vertical") : 0;
+        float curSpeedY = canMove ? moveSpeed * Input.GetAxis("Horizontal") : 0;
         float movementDirectionY = moveDirection.y;
         moveDirection = (forward * curSpeedX) + (right * curSpeedY);
 
@@ -263,6 +271,12 @@ public class PlayerController : MonoBehaviour
         
         characterController.enabled = false;
         transform.SetPositionAndRotation(target.position, target.rotation);
+        characterController.enabled = true;
+    }
+    public void Teleport(Vector3 position, Quaternion rotation)
+    {
+        characterController.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
         characterController.enabled = true;
     }
     // 用于调整是否可移动，可转视角，可投掷

@@ -51,7 +51,7 @@ namespace Interactable
         
         protected virtual void Update()
         {
-            if (inReach && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
+            if (inReach && CanInteract() && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(false);
                 
@@ -85,6 +85,12 @@ namespace Interactable
         {
             isOvered = true;
             isAnyInteractionInProgress = false;
+        }
+        
+        // 添加是否可交互的判断
+        protected virtual bool CanInteract()
+        {
+            return true;
         }
     }
 }

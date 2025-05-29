@@ -6,18 +6,18 @@ namespace Interactable
     [RequireComponent(typeof(Rigidbody),typeof(Collider))]
     public class MovableIO : InteractableObject
     {
-        [Header("ÒÆ¶¯½»»¥")]
-        public Transform holdPosition; // Íæ¼ÒÉíÉÏµÄ±£³Öµã
-        public float maxHoldDistance = 3f; // ×î´ó±£³Ö¾àÀë
-        public float holdDistance = 1f; // ÎïÌåÓëholdPositionµÄ±£³Ö¾àÀë
+        [Header("ç§»åŠ¨äº¤äº’")]
+        public Transform holdPosition; // ç©å®¶èº«ä¸Šçš„ä¿æŒç‚¹
+        public float maxHoldDistance = 3f; // æœ€å¤§ä¿æŒè·ç¦»
+        public float holdDistance = 1f; // ç‰©ä½“ä¸holdPositionçš„ä¿æŒè·ç¦»
 
 
         private Rigidbody rb;
         private bool isHeld = false;
         private Transform originalParent;
-        private Quaternion originalRotation; // ±£´æÎïÌåÔ­Ê¼Ğı×ª
+        private Quaternion originalRotation; // ä¿å­˜ç‰©ä½“åŸå§‹æ—‹è½¬
         private float lastInteractTime;
-        private float interactCooldown = 1f;//Ìí¼ÓÀäÈ´Ê±¼ä±ÜÃâ°´ÏÂºÍÊÍ·ÅÍ¬Ê±Ö´ĞĞ
+        private float interactCooldown = 1f;//æ·»åŠ å†·å´æ—¶é—´é¿å…æŒ‰ä¸‹å’Œé‡Šæ”¾åŒæ—¶æ‰§è¡Œ
         private Collider Collider;
 
         private void Awake()
@@ -25,15 +25,15 @@ namespace Interactable
             Collider = GetComponent<Collider>(); 
             rb = GetComponent<Rigidbody>();
             originalParent = transform.parent;
-            originalRotation = transform.rotation; // ±£´æ³õÊ¼Ğı×ª
+            originalRotation = transform.rotation; // ä¿å­˜åˆå§‹æ—‹è½¬
         }
 
         protected override void Interact()
         {
             Collider.isTrigger = false;
-            Collider.enabled = false;//Í£Ö¹´¥·¢
+            Collider.enabled = false;//åœæ­¢è§¦å‘
             isHeld = true;
-            Debug.Log("¿ªÊ¼ÒÆ¶¯ÎïÌå");
+            Debug.Log("å¼€å§‹ç§»åŠ¨ç‰©ä½“");
             StartHolding();   
         }
 
@@ -41,11 +41,11 @@ namespace Interactable
         private void StartHolding()
         {
             lastInteractTime = Time.time;
-            // ¼ì²é¾àÀëÊÇ·ñÔÚÔÊĞí·¶Î§ÄÚ
+            // æ£€æŸ¥è·ç¦»æ˜¯å¦åœ¨å…è®¸èŒƒå›´å†…
             float distance = Vector3.Distance(transform.position, holdPosition.position);
             if (distance > maxHoldDistance * 1.5f)
             {
-                Debug.Log("ÎïÌåÌ«Ô¶£¬ÎŞ·¨×¥È¡");
+                Debug.Log("ç‰©ä½“å¤ªè¿œï¼Œæ— æ³•æŠ“å–");
                 isHeld = false;
                 StopHolding();            
                 return;
@@ -53,19 +53,19 @@ namespace Interactable
             rb.useGravity = false;
             rb.isKinematic = true;
 
-            //¼ÆËãÎïÌåÔÚholdPositionÕıÇ°·½µÄÎ»ÖÃ
+            //è®¡ç®—ç‰©ä½“åœ¨holdPositionæ­£å‰æ–¹çš„ä½ç½®
             Vector3 targetPosition = holdPosition.position + holdPosition.forward * holdDistance;
 
-            // Á¢¼´½«ÎïÌåÒÆ¶¯µ½Ä¿±êÎ»ÖÃ
+            // ç«‹å³å°†ç‰©ä½“ç§»åŠ¨åˆ°ç›®æ ‡ä½ç½®
             transform.position = targetPosition;
-            // ±£³ÖÎïÌåÔ­ÓĞĞı×ª
+            // ä¿æŒç‰©ä½“åŸæœ‰æ—‹è½¬
             transform.rotation = originalRotation;
 
 
-            // È¡Ïû¸¸¼¶¹ØÏµ£¬¸ÄÓÃÎïÀíÒÆ¶¯
+            // å–æ¶ˆçˆ¶çº§å…³ç³»ï¼Œæ”¹ç”¨ç‰©ç†ç§»åŠ¨
             transform.SetParent(holdPosition);
 
-            // ½ûÓÃUIºÍÂÖÀª
+            // ç¦ç”¨UIå’Œè½®å»“
             InteractUI.SetActive(false);
             outline.enabled = false;
 
@@ -89,7 +89,7 @@ namespace Interactable
             {
                 isHeld = false;
                 StopHolding();
-                Debug.Log("Í£Ö¹ÒÆ¶¯ÎïÌå");
+                Debug.Log("åœæ­¢ç§»åŠ¨ç‰©ä½“");
             }
         }
        
