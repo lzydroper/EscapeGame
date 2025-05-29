@@ -8,13 +8,13 @@ namespace Interactable
 {
     public class SleepIO : InteractableObject
     {
-        [Header("睡觉设置")]
-        public float sleepTime = 5f;
         protected override void StartAddon()
         {
             isAutoRelease = true;
         }
 
+        [Header("睡觉设置")]
+        public float sleepTime = 5f;
         public Vector3 orinPosition;
         public Quaternion orinRotation;
         public Transform sleepPosition;

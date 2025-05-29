@@ -38,7 +38,7 @@ namespace Interactable
 
         void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject.CompareTag("Reach") && !isAnyInteractionInProgress)
+            if (other.gameObject.CompareTag("Reach") && CanInteract() && !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(true);
                 outline.enabled = true;
@@ -57,7 +57,7 @@ namespace Interactable
         
         protected virtual void Update()
         {
-            if (inReach && CanInteract() && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
+            if (inReach && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(false);
                 

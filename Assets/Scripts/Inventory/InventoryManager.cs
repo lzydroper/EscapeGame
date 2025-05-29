@@ -130,6 +130,21 @@ namespace Inventory
             }
             return amount;
         }
+
+        // 是否持有某样物品，返回缺少的数目
+        public int HadItem(Item item, int amount = 1)
+        {
+            foreach (InventoryItem itemInSlot in itemInSlots)
+            {
+                if (itemInSlot is not null && itemInSlot.item == item)
+                {
+                    amount -= itemInSlot.count;
+                    if (amount <= 0)    // 一点不缺
+                        return 0;
+                }
+            }
+            return amount;
+        }
         
         public bool TestAddItems(Item[] items, int[] amounts, int n)
         {
