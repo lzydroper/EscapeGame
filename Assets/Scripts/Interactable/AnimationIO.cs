@@ -29,7 +29,7 @@ namespace Interactable
             }
 
             hasInteracted = true;
-            
+            ReleaseInteractionLock();
 
             // 如果是单次交互，禁用后续交互
             if (oneTimeInteraction)

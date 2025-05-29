@@ -11,7 +11,7 @@ namespace Interactable
         public bool inReach;
         [HideInInspector]
         public static bool isAnyInteractionInProgress = false; // 添加静态锁变量
-
+        public static bool isOvered = true;//避免提前释放锁
         void Start()
         {
             if (InteractUI == null)
@@ -32,7 +32,7 @@ namespace Interactable
 
         void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject.CompareTag("Reach"))
+            if (other.gameObject.CompareTag("Reach") && !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(true);
                 outline.enabled = true;
@@ -41,7 +41,7 @@ namespace Interactable
         }
         void OnTriggerExit(Collider other)
         {
-            if (other.gameObject.CompareTag("Reach"))
+            if (other.gameObject.CompareTag("Reach") && !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(false);
                 outline.enabled = false;
@@ -49,9 +49,9 @@ namespace Interactable
             }
         }
         
-        void Update()
+        protected virtual void Update()
         {
-            if (inReach && Input.GetButtonDown("Interact"))
+            if (inReach && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
             {
                 InteractUI.SetActive(false);
                 
@@ -67,13 +67,14 @@ namespace Interactable
 
             try
             {
+                isOvered = false;
                 // 实际的交互逻辑
                 Interact();
             }
             finally
             {
                 // 确保锁一定会被释放
-                isAnyInteractionInProgress = false;
+                if(isOvered) isAnyInteractionInProgress = false;
             }
         }
 
@@ -82,6 +83,7 @@ namespace Interactable
         // 添加一个方法允许子类手动释放锁
         protected void ReleaseInteractionLock()
         {
+            isOvered = true;
             isAnyInteractionInProgress = false;
         }
     }

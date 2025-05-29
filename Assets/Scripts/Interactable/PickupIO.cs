@@ -11,6 +11,7 @@ namespace Interactable
         protected override void Interact()
         {
             amount = InventoryManager.I.AddItem(itemToPickUp, amount);
+            ReleaseInteractionLock();
             if (amount == 0)
             {
                 Destroy(gameObject);
