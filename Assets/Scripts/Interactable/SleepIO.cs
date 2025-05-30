@@ -65,8 +65,7 @@ namespace Interactable
             Res.I.playerController.ChangePosture(
                 Res.I.sleepCamera, sleepPosition.parent, Res.I.sleepCamera.gameObject);
             
-            Res.I.playerController.LockMove();
-            Res.I.playerController.LockZoom();
+            Res.I.playerController.LockAll();
             // 执行黑屏之类的效果
             yield return ScreenFader.I.FadeOut(sleepTime);
             // 跳到第二天并回到原位置
