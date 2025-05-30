@@ -50,8 +50,7 @@ namespace Interactable
                         Res.I.playerController.ChangePosture(
                             hideCamera, hidePosition.parent, hideCamera.gameObject);
             
-                        Res.I.playerController.LockMove();
-                        Res.I.playerController.LockZoom();
+                        Res.I.playerController.LockAll();
                     }
                     else
                     {

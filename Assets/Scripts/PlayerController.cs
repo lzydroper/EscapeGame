@@ -328,7 +328,7 @@ public class PlayerController : MonoBehaviour
     {
         canMove = true;
         canRotate = true;
-        canZoom = false;
+        canZoom = true;
     }
     public void LockMove()
     {
