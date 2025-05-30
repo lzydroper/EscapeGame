@@ -9,6 +9,7 @@ public enum SoundBgm
 }
 public enum SoundBgs
 {
+    jailor_detected,
     // 彩蛋
     baba_charging,
     baba_shooting,

@@ -182,7 +182,9 @@ public class PlayerController : MonoBehaviour
                 }
             }
             
-            playerCam.fieldOfView = Mathf.Lerp(playerCam.fieldOfView, initialFOV, Time.deltaTime * cameraZoomSmooth * 2);
+            if (canZoom)
+                playerCam.fieldOfView = Mathf.Lerp(
+                    playerCam.fieldOfView, initialFOV, Time.deltaTime * cameraZoomSmooth * 2);
         }
 
         // Play footstep sounds when walking
