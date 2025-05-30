@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -24,6 +25,8 @@ namespace NPC
     
     public class Jailor : MonoBehaviour
     {
+        Animator anim;
+
         [Header("视觉设置")]
         public float viewRadius = 10f;
         [Range(0, 360)] public float viewAngle = 120f;
@@ -40,10 +43,12 @@ namespace NPC
         [Header("巡逻设置")]
         public Transform[] patrolPoints = new Transform[2];
         private int currentPatrolIndex = 0;
+        public float patrolSpeed = 2.0f;
 
         [Header("追击设置")]
         public float sightRange = 10f;      // 发现并开始追击的范围 (替代之前的chaseDistance)
         public float loseSightRange = 15f;  // 丢失目标的范围
+        public float chaseSpeed = 4.5f;
         private Transform targetToChase;
         
         [Header("调查设置")]
@@ -75,6 +80,7 @@ namespace NPC
         
         void Update()
         {
+            GetChildAnimatorBool();
             // 追击的时候不需要再判断有没有看到了
             if (currentState != AIState.Chase &&
                 IsInFieldOfView(Res.I.player.transform))
@@ -225,6 +231,8 @@ namespace NPC
                 currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
                 GoToPatrolPoint(currentPatrolIndex);
             }
+            anim.SetBool("HaveTarget",false);
+            
         }
 
         void ChaseBehavior()
@@ -232,6 +240,8 @@ namespace NPC
             if (targetToChase is not null)
             {
                 agent.SetDestination(targetToChase.position); // 持续更新目标位置
+                agent.speed = chaseSpeed; // 追击速度设置，可以根据需要调整或基于其他条件动态变化
+                anim.SetBool("HaveTarget", true);
             }
             else // 目标丢失（可能在切换状态后，目标立刻被销毁了）
             {
@@ -464,7 +474,31 @@ namespace NPC
                 }
             }
         }
-        
+
+        void GetChildAnimatorBool()
+        {
+            // 获取子物体
+            Transform child = transform.Find("狱卒模型");
+
+            if (child != null)
+            {
+                anim = child.GetComponent<Animator>();
+                if (anim != null)
+                {
+                    bool value = anim.GetBool("HaveTarget"); // 替换为你的参数名
+                    Debug.Log("Animator Bool 值为: " + value);
+                }
+                else
+                {
+                    Debug.LogWarning("子物体上没有 Animator 组件");
+                }
+            }
+            else
+            {
+                Debug.LogWarning("找不到指定的子物体");
+            }
+        }
+
         public void GoInvestigateLocation(Vector3 location)
         {
             // Debug.Log($"接收到调查指令，前往地点: {location}");
