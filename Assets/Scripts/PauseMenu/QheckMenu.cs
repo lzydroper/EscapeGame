@@ -28,6 +28,7 @@ namespace PauseMenu
         protected override void ShowPauseUI()
         {
             Res.I.HUDMain.SetActive(false);
+            Res.I.Toolbar.SetActive(false);
             
             itemToQheck = InventoryManager.I.GetSelectedItem();
             if (itemToQheck is null ||
@@ -49,6 +50,7 @@ namespace PauseMenu
         protected override void HidePauseUI()
         {
             Res.I.HUDMain.SetActive(true);
+            Res.I.Toolbar.SetActive(true);
         }
 
         protected override void OnPause()

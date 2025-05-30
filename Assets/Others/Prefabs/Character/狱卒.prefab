@@ -122,6 +122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 046bffe67c184288bf187715cf49d564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anim: {fileID: 8899273971624289060}
   viewRadius: 10
   viewAngle: 120
   obstacleMask:
@@ -347,5 +348,10 @@ PrefabInstance:
 --- !u!4 &3269822590360123742 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8b8f071e2a10c6f409e2967520793474, type: 3}
+  m_PrefabInstance: {fileID: 3092291993230581429}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &8899273971624289060 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 8b8f071e2a10c6f409e2967520793474, type: 3}
   m_PrefabInstance: {fileID: 3092291993230581429}
   m_PrefabAsset: {fileID: 0}

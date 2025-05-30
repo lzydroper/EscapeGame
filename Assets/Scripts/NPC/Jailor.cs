@@ -25,7 +25,7 @@ namespace NPC
     
     public class Jailor : MonoBehaviour
     {
-        Animator anim;
+        public Animator anim;
 
         [Header("视觉设置")]
         public float viewRadius = 10f;
@@ -80,7 +80,7 @@ namespace NPC
         
         void Update()
         {
-            GetChildAnimatorBool();
+            // GetChildAnimatorBool();
             // 追击的时候不需要再判断有没有看到了
             if (currentState != AIState.Chase &&
                 IsInFieldOfView(Res.I.player.transform))
@@ -479,29 +479,29 @@ namespace NPC
             }
         }
 
-        void GetChildAnimatorBool()
-        {
-            // 获取子物体
-            Transform child = transform.Find("狱卒模型");
-
-            if (child != null)
-            {
-                anim = child.GetComponent<Animator>();
-                if (anim != null)
-                {
-                    bool value = anim.GetBool("HaveTarget"); // 替换为你的参数名
-                    Debug.Log("Animator Bool 值为: " + value);
-                }
-                else
-                {
-                    Debug.LogWarning("子物体上没有 Animator 组件");
-                }
-            }
-            else
-            {
-                Debug.LogWarning("找不到指定的子物体");
-            }
-        }
+        // void GetChildAnimatorBool()
+        // {
+        //     // 获取子物体
+        //     Transform child = transform.Find("狱卒模型");
+        //
+        //     if (child != null)
+        //     {
+        //         anim = child.GetComponent<Animator>();
+        //         if (anim != null)
+        //         {
+        //             bool value = anim.GetBool("HaveTarget"); // 替换为你的参数名
+        //             // Debug.Log("Animator Bool 值为: " + value);     // 喜欢在update写debuglog的都应该被枪毙
+        //         }
+        //         else
+        //         {
+        //             Debug.LogWarning("子物体上没有 Animator 组件");
+        //         }
+        //     }
+        //     else
+        //     {
+        //         Debug.LogWarning("找不到指定的子物体");
+        //     }
+        // }
 
         public void GoInvestigateLocation(Vector3 location)
         {

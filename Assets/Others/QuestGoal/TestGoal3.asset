@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d5fb2497a24d929976736db417d2f3, type: 3}
+  m_Name: TestGoal3
+  m_EditorClassIdentifier: 
+  description: "\u6536\u96C6\u86CB\u631E"
+  item: {fileID: 11400000, guid: fa578e136d298744a8b5839ee67f5ea5, type: 2}
+  currentAmount: 0
+  requiredAmount: 10

@@ -136,8 +136,8 @@ public class HintManager : MonoBehaviour
             float t = time / duration;
             canvasGroup.alpha = Mathf.Lerp(0f, 1f, t);
             panelRect.localScale = Vector3.Lerp(Vector3.zero, Vector3.one, t);
-            time += Time.deltaTime;
-            yield return null;
+            time += Time.unscaledDeltaTime;
+            yield return new WaitForEndOfFrame();
         }
 
         canvasGroup.alpha = 1f;
@@ -154,8 +154,8 @@ public class HintManager : MonoBehaviour
         {
             float t = time / duration;
             canvasGroup.alpha = Mathf.Lerp(1f, 0f, t);
-            time += Time.deltaTime;
-            yield return null;
+            time += Time.unscaledDeltaTime;
+            yield return new WaitForEndOfFrame();
         }
 
         canvasGroup.alpha = 0f;

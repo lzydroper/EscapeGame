@@ -117,6 +117,7 @@ namespace Inventory
             return amount;
         }
 
+        // 返回缺少的数目
         public int UseItem(Item item, int amount = 1)
         {
             foreach (InventoryItem itemInSlot in itemInSlots)
