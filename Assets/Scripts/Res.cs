@@ -1,5 +1,5 @@
-using Inventory;
 using PauseMenu;
+using TMPro;
 using UnityEngine;
 
 public enum MenuState
@@ -23,8 +23,10 @@ public class Res : MonoBehaviour
     public PlayerController playerController;
     public CharacterController playerCharacterController;
     [Header("UI相关")] 
+    public TMP_Text ActionText;
     public GameObject HUDMain;
     public GameObject GrabUI;
+    public GameObject LeaveUI;
     public GameObject Toolbar;
     [Header("预制体")]
     public GameObject SoundTriggerPrefab;

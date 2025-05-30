@@ -8,11 +8,6 @@ namespace Interactable
 {
     public class SleepIO : InteractableObject
     {
-        protected override void StartAddon()
-        {
-            isAutoRelease = true;
-        }
-
         [Header("睡觉设置")]
         public float sleepTime = 5f;
         public Vector3 orinPosition;
@@ -27,6 +22,8 @@ namespace Interactable
                 if (TimeManager.I.timePeriod == TimeManager.TimePeriod.Day)
                 {
                     DialogueManager.I.SetDialogue(tooEarlyToSleep);
+                    
+                    ReleaseInteractionLock();
                 }
                 else
                 {
@@ -36,6 +33,10 @@ namespace Interactable
                     {
                         // 打算睡觉
                         StartCoroutine(Sleep());
+                    }
+                    else
+                    {
+                        ReleaseInteractionLock();
                     }
                 }
             }
@@ -47,6 +48,16 @@ namespace Interactable
 
         private IEnumerator Sleep()
         {
+            ReleaseInteractionLock();
+            InteractUI.SetActive(false);
+            outline.enabled = false;
+            inReach = false;
+                
+            if (ActionText is not null)
+            {
+                ActionText.gameObject.SetActive(false);
+            }
+            
             // 获取原来的位置和旋转
             orinPosition = Res.I.player.transform.position;
             orinRotation = Res.I.player.transform.rotation;

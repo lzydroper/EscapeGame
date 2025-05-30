@@ -16,8 +16,10 @@ namespace PauseMenu
         #endregion
 
         [SerializeField] private CanvasGroup canvasGroup; // 或直接用 Image image;
+        public const float fadeOutTime = 1f;
+        public const float fadeInTime = 1f;
 
-        public IEnumerator FadeOut(float duration = 2.5f)
+        public IEnumerator FadeOut(float duration = fadeOutTime)
         {
             float time = 0f;
             while (time < duration)
@@ -29,7 +31,7 @@ namespace PauseMenu
             canvasGroup.alpha = 1f;
         }
 
-        public IEnumerator FadeIn(float duration = 2.5f)
+        public IEnumerator FadeIn(float duration = fadeInTime)
         {
             float time = 0f;
             while (time < duration)

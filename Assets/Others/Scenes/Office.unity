@@ -291,7 +291,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 677569646}
   outline: {fileID: 52460344}
+  ActionText: {fileID: 0}
+  actionText: 
   inReach: 0
+  isAutoRelease: 0
+  InteractCamera: {fileID: 0}
+  interactDistance: 3
   disableAfterInteraction: 0
   dialogue: {fileID: 52460343}
 --- !u!114 &52460343
@@ -1255,12 +1260,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 677569646}
   outline: {fileID: 405552992}
+  ActionText: {fileID: 0}
+  actionText: 
   inReach: 0
-  moveSmoothSpeed: 15
+  isAutoRelease: 0
+  InteractCamera: {fileID: 0}
+  interactDistance: 3
   holdPosition: {fileID: 1095089307}
   maxHoldDistance: 3
-  distanceCheckInterval: 0.2
-  rotationSmoothSpeed: 10
   holdDistance: 0.5
 --- !u!1 &433803386
 GameObject:
@@ -1659,7 +1666,8 @@ Transform:
   m_LocalPosition: {x: -0.5723103, y: 1.4711194, z: 1.419755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1164988047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &647358804
@@ -5747,6 +5755,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 477714, guid: 5ca39f1c80eceb54da1e8f2588702609, type: 3}
   m_PrefabInstance: {fileID: 1132921964}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1164988047 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+  m_PrefabInstance: {fileID: 2081800020}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1169485399 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 973989566066763305, guid: ba503445abfd074409656ecb871351df, type: 3}
@@ -6186,7 +6199,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 677569646}
   outline: {fileID: 1339445862}
+  ActionText: {fileID: 0}
+  actionText: 
   inReach: 0
+  isAutoRelease: 0
+  InteractCamera: {fileID: 0}
+  interactDistance: 3
   targetAnimator: {fileID: 1818268418}
   triggerName: DoorOpen
   interactionSound: {fileID: 8300000, guid: 9f52acc6c3c74fa40adbe63a3cf67170, type: 3}
@@ -6921,7 +6939,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 677569646}
   outline: {fileID: 1822002256}
+  ActionText: {fileID: 0}
+  actionText: 
   inReach: 0
+  isAutoRelease: 0
+  InteractCamera: {fileID: 0}
+  interactDistance: 3
   targetAnimator: {fileID: 1813401906}
   triggerName: BoxOpen
   interactionSound: {fileID: 8300000, guid: 62674ce65fc2ccf43bd989b46589d842, type: 3}
@@ -7265,6 +7288,11 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!20 &2034907630 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 8190809441232744089, guid: a14739916dd62c34d8e9a3c45706aa09, type: 3}
+  m_PrefabInstance: {fileID: 374074779}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2065778860 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9109861599734792839, guid: 0c9c2e43781028f4abc057bc63072f45, type: 3}
@@ -7291,6 +7319,67 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0018642246, y: 0.027791707, z: 0.019499991}
   m_Center: {x: -0.0193112, y: -0.013895855, z: 0.009940499}
+--- !u!1001 &2081800020
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 592317538}
+    m_Modifications:
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1631454029033365100, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 2034907630}
+    - target: {fileID: 8038209372097488579, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: m_Name
+      value: Res
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
 --- !u!1 &2104114669 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 246833747013867175, guid: 0c9c2e43781028f4abc057bc63072f45, type: 3}

@@ -98,7 +98,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
   outline: {fileID: 0}
+  ActionText: {fileID: 0}
+  actionText: 
   inReach: 0
+  isAutoRelease: 0
   itemToPickUp: {fileID: 11400000, guid: ba8aa509d33e49448affa333d9ce2a2a, type: 2}
   amount: 1
 --- !u!114 &5815616841893568976
@@ -114,7 +117,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundRange: 5
-  soundDuration: 5
+  soundDuration: 0.5
   soundSource: "\u7C91\u7C91"
 --- !u!1001 &3251915483071440121
 PrefabInstance:

@@ -1,19 +1,26 @@
+using System.Collections;
+using PauseMenu;
 using UnityEngine;
 
 namespace Interactable
 {
     public class TeleportIO : InteractableObject
     {
-        protected override void StartAddon()
-        {
-            isAutoRelease = true;
-        }
-        
         [Header("传送面板")]
         public Transform target;
         protected override void Interact()
         {
+            StartCoroutine(Teleport());
+        }
+
+        private IEnumerator Teleport()
+        {
+            Res.I.playerController.LockAll();
+            yield return ScreenFader.I.FadeOut();
+            ReleaseInteractionLock();
             Res.I.playerController.Teleport(target);
+            Res.I.playerController.UnlockAll();
+            yield return ScreenFader.I.FadeIn();
         }
     }
 }

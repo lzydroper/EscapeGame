@@ -131,8 +131,11 @@ namespace NPC
 
             if (Vector3.Angle(transform.forward, dirToTarget) < viewAngle / 2 && distanceToTarget <= viewRadius)
             {
-                if (!Physics.Raycast(transform.position, dirToTarget, distanceToTarget, obstacleMask))
+                if (!Physics.Raycast(transform.position + Vector3.up * 1.6f, dirToTarget, distanceToTarget, obstacleMask))
+                {
+                    Debug.DrawRay(transform.position + Vector3.up * 1.6f, dirToTarget * distanceToTarget, Color.red);
                     return true;
+                }
             }
             return false;
         }
@@ -142,6 +145,7 @@ namespace NPC
         {
             // Debug.Log($"{gameObject.name}：发现了主角");
             // 看到了主角，
+            AudioManager.I.bgs_play(SoundBgs.jailor_detected);
             AssignChaseTarget(Res.I.player.transform);
         }
         // 听到异常声音
