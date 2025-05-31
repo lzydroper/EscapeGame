@@ -10,27 +10,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.032376673
+      value: 0.030645492
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.032376673
+      value: 0.030645492
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.032376673
+      value: 0.030645492
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 48.41
+      value: 46.367
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -17.978882
+      value: -17.974
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -21.271687
+      value: -18.948
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -60,9 +60,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_Name
-      value: corpo
+      value: corpse
       objectReference: {fileID: 0}
     - target: {fileID: 9014783107754773332, guid: 38c72b10e694ac84da1fad65595694e6, type: 3}
       propertyPath: m_Materials.Array.data[0]
