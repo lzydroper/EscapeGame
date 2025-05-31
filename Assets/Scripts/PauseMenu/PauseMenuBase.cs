@@ -20,7 +20,7 @@ namespace PauseMenu
                     Pause();
             }
             
-            if (isPaused && Input.GetKeyDown(KeyCode.Escape))
+            if (isPaused && (key != KeyCode.Escape) && Input.GetKeyDown(KeyCode.Escape))
                 Resume();
         }
 
