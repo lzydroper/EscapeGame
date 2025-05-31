@@ -45930,6 +45930,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -94271,6 +94272,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -172028,6 +172030,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -212296,13 +212299,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
-  outline: {fileID: 1027821627}
+  outline: {fileID: 0}
   ActionText: {fileID: 0}
   actionText: "\u8EB2\u85CF"
   inReach: 0
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -228351,6 +228355,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -249195,6 +249200,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -266985,6 +266991,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -267455,6 +267462,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -281611,6 +281619,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -367041,17 +367050,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 419218, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
   m_PrefabInstance: {fileID: 1268996345}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1027821627 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8375886332077416705, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
-  m_PrefabInstance: {fileID: 1268996345}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1028044661 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 408892, guid: 6ea9d91f315950a40981caca0baa09d6, type: 3}
@@ -387832,6 +387830,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -419533,6 +419532,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -455041,6 +455041,18 @@ PrefabInstance:
       value: Bed
       objectReference: {fileID: 0}
     - target: {fileID: 419218, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16452904
+      objectReference: {fileID: 0}
+    - target: {fileID: 419218, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.16452904
+      objectReference: {fileID: 0}
+    - target: {fileID: 419218, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.16452904
+      objectReference: {fileID: 0}
+    - target: {fileID: 419218, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -455084,9 +455096,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 122488, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1027821627}
     - targetCorrespondingSourceObject: {fileID: 184530, guid: 0c695d8952bef874597329792f0c12cb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2140143842}
@@ -571594,6 +571603,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -609323,6 +609333,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -629244,6 +629255,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -673744,13 +673756,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
-  outline: {fileID: 1027821627}
+  outline: {fileID: 0}
   ActionText: {fileID: 0}
   actionText: "\u7761\u89C9"
   inReach: 0
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  lockAllInteract: 0
   onInteract:
     m_PersistentCalls:
       m_Calls: []
