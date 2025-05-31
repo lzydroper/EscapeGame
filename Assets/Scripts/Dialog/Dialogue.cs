@@ -13,16 +13,23 @@ namespace Dialog
     {
         public TextAsset textFile;
         public DialogData[] dialogs;
-        public readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
+        public Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         [SerializeField] private SpriteMap[] spriteMaps;
 
         public void Awake()
         {
             LoadDialogue();
 
-            foreach (var spriteMap in spriteMaps)
+            if (spriteMaps.Length == 0)
             {
-                sprites.Add(spriteMap._name.Normalize().Trim(), spriteMap.sprite);
+                sprites = Res.I.sprites;
+            }
+            else
+            {
+                foreach (var spriteMap in spriteMaps)
+                {
+                    sprites[spriteMap._name.Normalize().Trim()] = spriteMap.sprite;
+                }
             }
         }
 
@@ -50,12 +57,32 @@ namespace Dialog
                 string currentSpeaker = null; // 用于追踪当前行的说话人
                 foreach (string line in lines)
                 {
-                    if (line.StartsWith("    ") || line.StartsWith("\t"))
-                    {// --- 情况一：当前行是对话内容 (以 \t 开头) ---
+                    // 允许的格式，开头为空格，开头为\t，开头为-，被“”或""包围
+                    bool startWithSpace = this.startWithSpace(line);
+                    bool startWithHyphen = this.startWithHyphen(line);
+                    bool isQuoted = this.isQuoted(line);
+                    if (startWithSpace || startWithHyphen || isQuoted)
+                    {
                         if (currentSpeaker is not null)
                         {
                             // 获取对话内容，并去除开头的 \t 以及可能的其他首尾空白
-                            string rawContent = line.Trim(); // Trim() 会移除首尾所有空白，包括 \t
+                            string rawContent = "";
+                            if (startWithSpace)
+                            {
+                                rawContent = line.Trim(); // Trim() 会移除首尾所有空白，包括 \t
+                                if (this.isQuoted(rawContent))
+                                    rawContent = rawContent.Substring(1, rawContent.Length - 2).Trim();
+                            }
+                            else if (startWithHyphen)
+                            {
+                                rawContent = line.Substring(1).Trim();
+                                if (this.isQuoted(rawContent))
+                                    rawContent = rawContent.Substring(1, rawContent.Length - 2).Trim();
+                            }
+                            else
+                            {
+                                rawContent = line.Substring(1, line.Length - 2).Trim();
+                            }
 
                             DialogData dialog;
 
@@ -88,13 +115,27 @@ namespace Dialog
                             parsedDialogs.Add(dialog);
                         }
                     } else {// --- 情况二：当前行不是以 \t 开头，假定为说话人名字或者旁白 ---
-                        currentSpeaker = line.Trim();
+                        // 自动去除句尾的“：”
+                        currentSpeaker = line.Trim().TrimEnd(':', '：');
                     }
                 }
                 
                 dialogs = parsedDialogs.ToArray();
                 Debug.Log($"Loaded {dialogs.Length} dialogs");
             }
+        }
+        
+        private bool startWithSpace(string line)
+        {
+            return line.StartsWith(" ") || line.StartsWith("\t");
+        }
+        private bool startWithHyphen(string line)
+        {
+            return line.StartsWith("-");
+        }
+        private bool isQuoted(string line)
+        {
+            return (line.StartsWith("“") && line.EndsWith("”")) || (line.StartsWith("\"") && line.EndsWith("\""));
         }
     }
 

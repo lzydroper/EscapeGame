@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Interactable
 {
@@ -30,6 +31,9 @@ namespace Interactable
         [HideInInspector]
         public static Action OnInteractAction;//交互开始时的触达事件，不在inspector窗口显示，只是为了写代码方便添加的
         public bool lockAllInteract=false;//新增暂停所有交互的功能
+        [Header("剧情流程")]
+        [Tooltip("每次调用Interact前会调用这个，每次触发后会清除所有listener")] public UnityEvent onInteract;
+        
         void Start()
         {
             if (InteractUI == null)
@@ -44,7 +48,9 @@ namespace Interactable
 
             if (outline == null)
             {
-                outline = gameObject.AddComponent<Outline>();
+                outline = GetComponent<Outline>();
+                if (outline == null)
+                    outline = gameObject.AddComponent<Outline>();
                 outline.OutlineMode = Outline.Mode.OutlineAll;
                 outline.OutlineColor = Color.yellow;
                 outline.OutlineWidth = 5f;
@@ -92,8 +98,6 @@ namespace Interactable
                 if (hit.collider.gameObject == gameObject) // 射线击中了当前物体
                 {
                     currentObjectHit = true; // 标记当前物体被击中
-                    bool canCurrentlyInteract = CanInteract(); // 获取当前可交互状态
-                    bool noOtherInteraction = !isAnyInteractionInProgress;
                     
                     if (CanInteract() && !isAnyInteractionInProgress)
                     {
@@ -235,6 +239,9 @@ namespace Interactable
             {
                 isOvered = false;
                 OnInteractAction?.Invoke();
+                // 告知发生交互，但仅告知一次，需要反复告知的建议走update一直检测
+                onInteract.Invoke();
+                onInteract.RemoveAllListeners();
                 // 实际的交互逻辑
                 Interact();
             }

@@ -62,7 +62,7 @@ namespace Dialog
             Debug.Log("开始对话");
             NextPage();
 
-            if(Res.I!=null)
+            if(Res.I is not null)
             {
                 // 限制玩家操作（但感觉直接disable更好？）
                 Res.I.HUDMain.SetActive(false);
@@ -83,7 +83,7 @@ namespace Dialog
                     StopCoroutine(coroutine);
             }
 
-            if (Res.I != null)
+            if (Res.I is not null)
             {
                 // 解锁玩家操作
                 Res.I.HUDMain.SetActive(true);
@@ -242,5 +242,28 @@ namespace Dialog
 
         [SerializeField] private bool isDebugMode;
         private List<Coroutine> activeCoroutines = new List<Coroutine>();
+        
+        // 仅订阅一次开始
+        public void SubscribePlayOnce(Action callback)
+        {
+            Action handler = null;
+            handler = () =>
+            {
+                callback?.Invoke();
+                OnDialoguePlayed -= handler;
+            };
+            OnDialoguePlayed += handler;
+        }
+        // 仅订阅一次结束
+        public void SubscribeFinishOnce(Action callback)
+        {
+            Action handler = null;
+            handler = () =>
+            {
+                callback?.Invoke();
+                OnDialogueFinished -= handler;
+            };
+            OnDialogueFinished += handler;
+        }
     }
 }

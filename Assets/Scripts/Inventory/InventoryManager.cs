@@ -75,22 +75,6 @@ namespace Inventory
                     }
                 }
             }
-            // foreach (InventorySlot slot in slots)
-            // {
-            //     InventoryItem itemInSlot = slot.GetComponentInChildren<InventoryItem>();
-            //     if (itemInSlot is not null && itemInSlot.item == item)
-            //     {
-            //         int canAdd = item.maxStacked - itemInSlot.count;
-            //         if (canAdd > 0)
-            //         {
-            //             int toAdd = Mathf.Min(canAdd, amount);
-            //             itemInSlot.ChangeItemCount(toAdd);
-            //             amount -= toAdd;
-            //             if (amount == 0) return 0;
-            //         }
-            //     }
-            // }
-
             // 第二步：将剩余数量放到空槽中，逐个生成新物品
             foreach (InventoryItem itemInSlot in itemInSlots)
             {
@@ -101,18 +85,8 @@ namespace Inventory
                     if (amount == 0) return 0;
                 }
             }
-            // foreach (InventorySlot slot in slots)
-            // {
-            //     InventoryItem itemInSlot = slot.GetComponentInChildren<InventoryItem>();
-            //     if (itemInSlot == null)
-            //     {
-            //         int toAdd = Mathf.Min(item.maxStacked, amount);
-            //         SpawnItem(item, slot, toAdd);
-            //         amount -= toAdd;
-            //         if (amount == 0) return 0;
-            //     }
-            // }
-
+            // 提示消息
+            HintManager.I.ShowHint($"获得{item.itemName}x{amount}。");
             // 第三步：返回剩余数量（说明已经没有空间了）
             return amount;
         }

@@ -16,6 +16,14 @@ namespace PauseMenu
         public Item itemToQheck;
         // public InventoryItem itemToQheck;
 
+        protected override void Update()
+        {
+            if (Res.I.qheckUnlock)
+            {
+                base.Update();
+            }
+        }
+        
         private void OnUse()
         {
             InventoryManager.I.UseSelectedItem();
