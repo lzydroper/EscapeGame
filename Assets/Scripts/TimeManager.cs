@@ -121,7 +121,13 @@ public class TimeManager : MonoBehaviour
         Notification.SetActive(true);
         
         yield return StartCoroutine(PlayPopupAnimation());
-        yield return new WaitForSeconds(showDuration);
+        float time = 0f;
+        while (time < showDuration)
+        {
+            time += Time.unscaledDeltaTime;
+            yield return null;
+        }
+        // yield return new WaitForSeconds(showDuration);
         yield return StartCoroutine(PlayFadeOutAnimation());
         
         Notification.SetActive(false);
@@ -140,7 +146,7 @@ public class TimeManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Lerp(0f, 1f, t);
             panelRect.localScale = Vector3.Lerp(Vector3.zero, Vector3.one, t);
             time += Time.unscaledDeltaTime;
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
 
         canvasGroup.alpha = 1f;
@@ -158,7 +164,7 @@ public class TimeManager : MonoBehaviour
             float t = time / duration;
             canvasGroup.alpha = Mathf.Lerp(1f, 0f, t);
             time += Time.unscaledDeltaTime;
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
 
         canvasGroup.alpha = 0f;

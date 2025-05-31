@@ -10,16 +10,22 @@ namespace Quests
         [Header("任务界面UI")]
         public Transform questListParent;              // 用于生成任务列表项的父物体
         public GameObject questItemPrefab;             // 任务项Prefab（含标题按钮）
+        public MyToggleBtnGroup myToggleBtnGroup;
         public TextMeshProUGUI questTitleText;         // 显示选中任务标题
         public TextMeshProUGUI questDescriptionText;   // 显示选中任务描述
         // public Color completedQuestColor = Color.gray;
         // public Color normalQuestColor = Color.white;
-        public Button trackToggleButton;               // 任务详情面板上的追踪/取消按钮
+        public MySelectedButton trackToggleButton;               // 任务详情面板上的追踪/取消按钮
         public TextMeshProUGUI trackButtonText;        // 按钮文字：追踪/取消追踪
         public Transform goalListParent;               // 显示目标的父物体
         public GameObject goalItemPrefab;              // 目标项Prefab（显示勾选、描述、进度）
         public Quest selectedQuest = null;
 
+        void Start()
+        {
+            myToggleBtnGroup = new();
+        }
+        
         protected override void ShowPauseUI()
         {
             QuestManager.I.CheckAllQuests();
@@ -40,18 +46,24 @@ namespace Quests
             ClearQuestUI();
             if (QuestManager.I.questsAccepted.Count > 0)
             {
+                MySelectedButton deafault;
                 foreach (var quest in QuestManager.I.questsAccepted)
                 {
                     QuestItem item = Instantiate(questItemPrefab, questListParent).GetComponent<QuestItem>();
                     item.title.text = quest.title;
 
-                    Button btn = item.button;
+                    MySelectedButton btn = item.button;
                     Quest capturedQuest = quest; // 本地引用避免闭包错误
                     btn.onClick.AddListener(() => ShowQuestDetail(capturedQuest));
-                }
+                    
+                    myToggleBtnGroup.AddButton(btn);
 
-                ShowQuestDetail(QuestManager.I.questsAccepted[0]); // 默认选中第一个任务
-            
+                    if (quest == QuestManager.I.questsAccepted[0])
+                    {
+                        deafault = btn;
+                        myToggleBtnGroup.SelectButton(deafault); // 默认选中第一个任务
+                    }
+                }
                 trackToggleButton.gameObject.SetActive(true);
             }
             else
@@ -117,6 +129,8 @@ namespace Quests
 
             questTitleText.text = "你还没有任务";
             questDescriptionText.text = "";
+            
+            myToggleBtnGroup.RemoveAllButtons();
         }
     }
 }

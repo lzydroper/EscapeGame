@@ -100,9 +100,19 @@ public class HintManager : MonoBehaviour
         yield return StartCoroutine(PlayPopupAnimation());
         // 持续显示
         if (isRemaining)
-            yield return null;
+        {
+            while (isRemaining)
+                yield return null;
+        }
         else
-            yield return new WaitForSeconds(showDuration);
+        {
+            float time = 0f;
+            while (time < showDuration)
+            {
+                time += Time.unscaledDeltaTime;
+                yield return null;
+            }
+        }
         yield return StartCoroutine(PlayFadeOutAnimation());
 
         Hint.SetActive(false);
@@ -137,7 +147,7 @@ public class HintManager : MonoBehaviour
             canvasGroup.alpha = Mathf.Lerp(0f, 1f, t);
             panelRect.localScale = Vector3.Lerp(Vector3.zero, Vector3.one, t);
             time += Time.unscaledDeltaTime;
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
 
         canvasGroup.alpha = 1f;
@@ -155,7 +165,7 @@ public class HintManager : MonoBehaviour
             float t = time / duration;
             canvasGroup.alpha = Mathf.Lerp(1f, 0f, t);
             time += Time.unscaledDeltaTime;
-            yield return new WaitForEndOfFrame();
+            yield return null;
         }
 
         canvasGroup.alpha = 0f;

@@ -6,7 +6,7 @@ namespace Quests
 {
     public class QuestItem : MonoBehaviour
     {
-        public Button button;
+        public MySelectedButton button;
         public TMP_Text title;
     }
 }
