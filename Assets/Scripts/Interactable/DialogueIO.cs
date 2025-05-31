@@ -10,6 +10,7 @@ namespace Interactable
 
         private void Awake()
         {
+            if(Res.I.Toolbar!=null) Res.I.Toolbar.SetActive(false);
             // 自动获取Dialogue组件
             if (dialogue == null)
             {
@@ -31,7 +32,7 @@ namespace Interactable
             DialogueManager.OnDialogueFinished += () =>
             {
                 ReleaseInteractionLock();
-
+                if (Res.I.Toolbar != null) Res.I.Toolbar.SetActive(true);
                 if (disableAfterInteraction)
                 {
                     InteractUI.SetActive(false);

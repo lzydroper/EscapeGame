@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -5,6 +6,11 @@ namespace Interactable
 {
     public abstract class InteractableObject : MonoBehaviour
     {
+        public static InteractableObject I;
+        void Awake()
+        {
+            I = this;
+        }
         [Header("基本")]
         public GameObject InteractUI;
         public Outline outline;
@@ -20,7 +26,10 @@ namespace Interactable
         [Header("射线交互")]
         public Camera InteractCamera; // ✅ 新增：用于设置当前使用的摄像机
         [SerializeField] private float interactDistance = 3f; // ✅ 射线交互距离
-        
+
+        [HideInInspector]
+        public static Action OnInteractAction;//交互开始时的触达事件，不在inspector窗口显示，只是为了写代码方便添加的
+        public bool lockAllInteract=false;//新增暂停所有交互的功能
         void Start()
         {
             if (InteractUI == null)
@@ -193,19 +202,22 @@ namespace Interactable
         //         }
         //     }
         // }
-        
+
         protected virtual void Update()
         {
-            HandleRaycastCheck();
+            if (lockAllInteract) return;
             
-            if (inReach && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
-            {
-                // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
-                // outline.enabled = false;     // ✅ 移除
-                // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
-                
-                StartInteract();
-            }
+                HandleRaycastCheck();
+
+                if (inReach && Input.GetButtonDown("Interact") && !isAnyInteractionInProgress)
+                {
+                    // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
+                    // outline.enabled = false;     // ✅ 移除
+                    // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
+
+                    StartInteract();
+                }
+            
         }
 
         protected void StartInteract()//改为设置交互锁确保每次只和一个对象交互
@@ -222,6 +234,7 @@ namespace Interactable
             try
             {
                 isOvered = false;
+                OnInteractAction?.Invoke();
                 // 实际的交互逻辑
                 Interact();
             }
