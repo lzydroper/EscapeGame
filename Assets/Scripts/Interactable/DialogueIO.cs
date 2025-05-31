@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Dialog;
 namespace Interactable
@@ -10,6 +11,7 @@ namespace Interactable
 
         private void Awake()
         {
+            if(Res.I.Toolbar!=null) Res.I.Toolbar.SetActive(false);
             // 自动获取Dialogue组件
             if (dialogue == null)
             {
@@ -28,18 +30,23 @@ namespace Interactable
             Debug.Log("触发交互对话");
 
             // 监听对话结束事件
-            DialogueManager.OnDialogueFinished += () =>
+            // 添加取消订阅，防止跨场景问题
+            Action handler = null;
+            handler = () =>
             {
                 ReleaseInteractionLock();
-
+                if (Res.I.Toolbar != null) Res.I.Toolbar.SetActive(true);
                 if (disableAfterInteraction)
                 {
                     InteractUI.SetActive(false);
                     outline.enabled = false;
                     inReach = false;
                     enabled = false;
+
+                    DialogueManager.OnDialogueFinished -= handler;
                 }
             };
+            DialogueManager.OnDialogueFinished += handler;
         }
     }
 }

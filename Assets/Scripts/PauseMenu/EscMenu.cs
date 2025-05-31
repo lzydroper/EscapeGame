@@ -1,12 +1,14 @@
 using Quests;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace PauseMenu
 {
     public class EscMenu : PauseMenuBase
     {
-        public TMP_Text timeReview;
+        public GameObject timeReview;
+        public TMP_Text timeReviewText;
         public TMP_Text questReviewTitle;
         public TMP_Text questReviewGoal;
 
@@ -41,7 +43,15 @@ namespace PauseMenu
                 questReviewGoal.gameObject.SetActive(false);
             }
             // 展示时间Review
-            timeReview.text = TimeManager.I.GetFormattedTime();
+            if (Res.I.timeUnlock)
+            {
+                timeReviewText.text = TimeManager.I.GetFormattedTime();
+                timeReview.SetActive(true);
+            }
+            else
+            {
+                timeReview.SetActive(false);
+            }
         }
 
         protected override void HidePauseUI()

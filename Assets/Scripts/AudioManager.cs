@@ -9,6 +9,7 @@ public enum SoundBgm
 }
 public enum SoundBgs
 {
+    laoBiDeng_knock,
     jailor_detected,
     // 彩蛋
     baba_charging,
@@ -66,19 +67,29 @@ public class AudioManager : MonoBehaviour
     {
         if (bgmDict.TryGetValue(type, out AudioClip clip))
         {
-            if (bgm.clip == clip && bgm.isPlaying)
-                return;
-            
-            bgm.clip = clip;
-            bgm.Play();
+            bgm_play(clip);
         }
+    }
+
+    public void bgm_play(AudioClip clip)
+    {
+        if (bgm.clip == clip && bgm.isPlaying)
+            return;
+            
+        bgm.clip = clip;
+        bgm.Play();
     }
 
     public void bgs_play(SoundBgs type)
     {
         if (bgsDict.TryGetValue(type, out AudioClip clip))
         {
-            bgs.PlayOneShot(clip);
+            bgs_play(clip);
         }
+    }
+
+    public void bgs_play(AudioClip clip)
+    {
+        bgs.PlayOneShot(clip);
     }
 }

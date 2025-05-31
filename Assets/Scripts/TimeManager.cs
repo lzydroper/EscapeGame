@@ -108,11 +108,14 @@ public class TimeManager : MonoBehaviour
 
     void ShowNotification(string message)
     {
-        if (notificationCoroutine != null) // 如果已有通知在显示，先停止它
+        if (Res.I.timeUnlock)
         {
-            StopCoroutine(notificationCoroutine);
+            if (notificationCoroutine != null) // 如果已有通知在显示，先停止它
+            {
+                StopCoroutine(notificationCoroutine);
+            }
+            notificationCoroutine = StartCoroutine(ShowNotificationCoroutine(message)); // 启动新的通知协程
         }
-        notificationCoroutine = StartCoroutine(ShowNotificationCoroutine(message)); // 启动新的通知协程
     }
 
     IEnumerator ShowNotificationCoroutine(string message)

@@ -6,19 +6,9 @@ namespace Scenario
 {
     public class BeginTutorial : ScenarioBase
     {
-        protected override void StartAddon()
-        {
-            
-        }
-
         protected override void OnEntry()
         {
             Movement();
-        }
-
-        protected override void OnEnd()
-        {
-            
         }
 
         [Header("新手教程相关")] 

@@ -1,10 +1,17 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Interactable
 {
     public abstract class InteractableObject : MonoBehaviour
     {
+        public static InteractableObject I;
+        void Awake()
+        {
+            I = this;
+        }
         [Header("基本")]
         public GameObject InteractUI;
         public Outline outline;
@@ -20,6 +27,12 @@ namespace Interactable
         [Header("射线交互")]
         public Camera InteractCamera; // ✅ 新增：用于设置当前使用的摄像机
         [SerializeField] private float interactDistance = 3f; // ✅ 射线交互距离
+
+        [HideInInspector]
+        public static Action OnInteractAction;//交互开始时的触达事件，不在inspector窗口显示，只是为了写代码方便添加的
+        public bool lockAllInteract=false;//新增暂停所有交互的功能
+        [Header("剧情流程")]
+        [Tooltip("每次调用Interact前会调用这个，每次触发后会清除所有listener")] public UnityEvent onInteract;
         
         void Start()
         {
@@ -35,7 +48,9 @@ namespace Interactable
 
             if (outline == null)
             {
-                outline = gameObject.AddComponent<Outline>();
+                outline = GetComponent<Outline>();
+                if (outline == null)
+                    outline = gameObject.AddComponent<Outline>();
                 outline.OutlineMode = Outline.Mode.OutlineAll;
                 outline.OutlineColor = Color.yellow;
                 outline.OutlineWidth = 5f;
@@ -83,8 +98,6 @@ namespace Interactable
                 if (hit.collider.gameObject == gameObject) // 射线击中了当前物体
                 {
                     currentObjectHit = true; // 标记当前物体被击中
-                    bool canCurrentlyInteract = CanInteract(); // 获取当前可交互状态
-                    bool noOtherInteraction = !isAnyInteractionInProgress;
                     
                     if (CanInteract() && !isAnyInteractionInProgress)
                     {
@@ -193,19 +206,22 @@ namespace Interactable
         //         }
         //     }
         // }
-        
+
         protected virtual void Update()
         {
-            HandleRaycastCheck();
+            if (lockAllInteract) return;
             
-            if (inReach && Input.GetButtonDown("Interact")&& !isAnyInteractionInProgress)
-            {
-                // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
-                // outline.enabled = false;     // ✅ 移除
-                // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
-                
-                StartInteract();
-            }
+                HandleRaycastCheck();
+
+                if (inReach && Input.GetButtonDown("Interact") && !isAnyInteractionInProgress)
+                {
+                    // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
+                    // outline.enabled = false;     // ✅ 移除
+                    // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
+
+                    StartInteract();
+                }
+            
         }
 
         protected void StartInteract()//改为设置交互锁确保每次只和一个对象交互
@@ -222,6 +238,10 @@ namespace Interactable
             try
             {
                 isOvered = false;
+                OnInteractAction?.Invoke();
+                // 告知发生交互，但仅告知一次，需要反复告知的建议走update一直检测
+                onInteract.Invoke();
+                onInteract.RemoveAllListeners();
                 // 实际的交互逻辑
                 Interact();
             }

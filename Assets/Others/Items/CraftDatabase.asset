@@ -25,3 +25,9 @@ MonoBehaviour:
     amountB: 0
     result: {fileID: 11400000, guid: fa578e136d298744a8b5839ee67f5ea5, type: 2}
     amountResult: 1
+  - itemA: {fileID: 11400000, guid: 7e6b23ca860aec24da4e30cf775b3b42, type: 2}
+    amountA: 1
+    itemB: {fileID: 11400000, guid: 0d2bfcea61876384988f655411129468, type: 2}
+    amountB: 1
+    result: {fileID: 11400000, guid: f42b8dcf443d71b47956e5ccc334aa3b, type: 2}
+    amountResult: 1

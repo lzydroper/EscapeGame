@@ -1,5 +1,7 @@
 using Inventory;
 using UnityEngine;
+using UnityEngine.Events;
+
 /*
  * 合成菜单/界面
  * 有两个放入槽位slot，一个显示合成物品的槽位，一个确认合成的按钮
@@ -20,7 +22,16 @@ namespace PauseMenu
         
         public bool canCraft;
         public CraftRecipe recipe;
-        
+        public UnityEvent onCrafted;
+
+        protected override void Update()
+        {
+            if (Res.I.craftUnlock)
+            {
+                base.Update();
+            }
+        }
+
         public bool ChangeItemPos(Item item, InventoryItem.POSITION pos)
         {
             bool result;
@@ -101,6 +112,8 @@ namespace PauseMenu
                 {
                     if (recipe.result.itemName == "蛋挞")
                         AudioManager.I.bgs_play(SoundBgs.baba_crafted);
+                    
+                    onCrafted.Invoke(); // 先告知合成了，通过recipe去查询合成了什么
                     
                     // 测试成功，有空余位置，生成
                     craftingItems[0].ChangeItemCount(-recipe.amountA);

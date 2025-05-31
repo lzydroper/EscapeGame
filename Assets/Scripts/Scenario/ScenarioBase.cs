@@ -12,13 +12,11 @@ namespace Scenario
         public enum ScenarioState { Idle, Running, Finished }
         public ScenarioState state { get; private set; } = ScenarioState.Idle;  // ai加的，感觉没什么用
 
-        private void Start()
+        protected virtual void Start()
         {
-            StartAddon();
             if (isBeginWith)
                 Entry();
         }
-        protected abstract void StartAddon();
 
         public void Entry()
         {
@@ -48,10 +46,10 @@ namespace Scenario
 
             if (nextScenario != null)
                 nextScenario.Entry();
-            
-            gameObject.SetActive(false);
+
+            enabled = false;
         }
 
-        protected abstract void OnEnd();
+        protected virtual void OnEnd() { }
     }
 }

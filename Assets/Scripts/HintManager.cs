@@ -171,13 +171,13 @@ public class HintManager : MonoBehaviour
         canvasGroup.alpha = 0f;
     }
 
-    public void TestHint()
-    {
-        ShowHint(HintType.Info, "悬赏", "<color=red><b>消灭</b></color>初代奥特曼");
-    }
-
-    void Start()
-    {
-        TestHint();
-    }
+    // public void TestHint()
+    // {
+    //     ShowHint(HintType.Info, "悬赏", "<color=red><b>消灭</b></color>初代奥特曼");
+    // }
+    //
+    // void Start()
+    // {
+    //     TestHint();
+    // }
 }
