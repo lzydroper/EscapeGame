@@ -120,7 +120,7 @@ namespace Scenario
         private IEnumerator TransitionToNextScene()
         {
             StartCoroutine(ScreenFader.I.FadeOut(1));
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(1.5f);
             DialogueManager.OnDialogueFinished -= OnSecondDialogFinished;
             SceneManager.LoadScene("Dungeon");
         }

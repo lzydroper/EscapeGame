@@ -28,6 +28,7 @@ namespace Interactable
         public Camera InteractCamera; // ✅ 新增：用于设置当前使用的摄像机
         protected Collider interactCollider;//用于控制只进行一次交互
         [SerializeField] private float interactDistance = 3f; // ✅ 射线交互距离
+        [SerializeField] float sphereRadius = 0.1f;//方便调整
 
         [HideInInspector]
         public static Action OnInteractAction;//交互开始时的触达事件，不在inspector窗口显示，只是为了写代码方便添加的
@@ -96,7 +97,7 @@ namespace Interactable
             // 可选：在Scene视图中绘制射线，方便调试
             Debug.DrawRay(InteractCamera.transform.position, InteractCamera.transform.forward * interactDistance, Color.red);
 
-            float sphereRadius = 0.1f; // ✅ 定义球体的半径，根据你的物体大小和交互感觉调整
+            // ✅ 定义球体的半径，根据你的物体大小和交互感觉调整
             Ray ray = new Ray(InteractCamera.transform.position, InteractCamera.transform.forward);
             if (Physics.SphereCast(ray, sphereRadius, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
             {
