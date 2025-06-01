@@ -48,9 +48,10 @@ namespace Scenario.Day1
         {
             if (isBeginWith)
             {
-                Res.I.timeUnlock = false;       // 开始不解锁时间、合成、检视
+                Res.I.timeUnlock = false;       // 开始不解锁时间、合成、检视、任务
                 Res.I.craftUnlock = false;
                 Res.I.qheckUnlock = false;
+                Res.I.questUnlock = false;
                 Res.I.playerLight.enabled = false;  // 开始时不允许开灯
                 Res.I.playerTorch?.SetActive(false);
                 underTheBed.enabled = false;    // 床底检测

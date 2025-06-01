@@ -34,6 +34,7 @@ namespace Interactable
         public static bool lockAllInteract=false;//新增暂停所有交互的功能
         [Header("剧情流程")]
         [Tooltip("每次调用Interact前会调用这个，每次触发后会清除所有listener")] public UnityEvent onInteract;
+        [Tooltip("每次调用Interact前会调用这个，适用Awaiter")] public UnityEvent OnInteractPlayed;
         // 添加是否可交互的判断
         public bool CanInteract = true;
         
@@ -95,7 +96,7 @@ namespace Interactable
             // 可选：在Scene视图中绘制射线，方便调试
             Debug.DrawRay(InteractCamera.transform.position, InteractCamera.transform.forward * interactDistance, Color.red);
 
-            float sphereRadius = 0.25f; // ✅ 定义球体的半径，根据你的物体大小和交互感觉调整
+            float sphereRadius = 0.1f; // ✅ 定义球体的半径，根据你的物体大小和交互感觉调整
             Ray ray = new Ray(InteractCamera.transform.position, InteractCamera.transform.forward);
             if (Physics.SphereCast(ray, sphereRadius, out RaycastHit hit, interactDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
             {
@@ -252,6 +253,9 @@ namespace Interactable
                 // 告知发生交互，但仅告知一次，需要反复告知的建议走update一直检测
                 onInteract.Invoke();
                 onInteract.RemoveAllListeners();
+                
+                OnInteractPlayed.Invoke();
+                
                 // 实际的交互逻辑
                 Interact();
             }

@@ -25,7 +25,15 @@ namespace Quests
         {
             myToggleBtnGroup = new();
         }
-        
+
+        protected override void Update()
+        {
+            if (Res.I.questUnlock)
+            {
+                base.Update();
+            }
+        }
+
         protected override void ShowPauseUI()
         {
             QuestManager.I.CheckAllQuests();

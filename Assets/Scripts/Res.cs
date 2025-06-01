@@ -53,4 +53,5 @@ public class Res : MonoBehaviour
     [Tooltip("时间功能是否开启？")] public bool timeUnlock;
     [Tooltip("检视功能是否开启？")] public bool qheckUnlock;
     [Tooltip("合成功能是否开启？")] public bool craftUnlock;
+    [Tooltip("任务功能是否开启？")] public bool questUnlock;
 }

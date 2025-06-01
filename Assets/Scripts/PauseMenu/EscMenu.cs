@@ -8,6 +8,7 @@ namespace PauseMenu
     public class EscMenu : PauseMenuBase
     {
         public GameObject timeReview;
+        public GameObject questReview;
         public TMP_Text timeReviewText;
         public TMP_Text questReviewTitle;
         public TMP_Text questReviewGoal;
@@ -16,31 +17,39 @@ namespace PauseMenu
         {
             Res.I.HUDMain.SetActive(false);
             // 展示任务Review
-            if (QuestManager.I.questsAccepted.Count > 0)
+            if (Res.I.questUnlock)
             {
-                Quest quest = QuestManager.I.questsAccepted[0];
-                questReviewTitle.text = quest.title;
-                foreach (var goal in quest.goals)
+                questReview?.SetActive(true);
+                if (QuestManager.I.questsAccepted.Count > 0)
                 {
-                    if (!goal.isCompleted)
+                    Quest quest = QuestManager.I.questsAccepted[0];
+                    questReviewTitle.text = quest.title;
+                    foreach (var goal in quest.goals)
                     {
-                        if (goal is CollectGoal collect)
+                        if (!goal.isCompleted)
                         {
-                            questReviewGoal.text = $"{goal.description} ({collect.currentAmount}/{collect.requiredAmount})";
+                            if (goal is CollectGoal collect)
+                            {
+                                questReviewGoal.text = $"{goal.description} ({collect.currentAmount}/{collect.requiredAmount})";
+                            }
+                            else
+                            {
+                                questReviewGoal.text = goal.description;
+                            }
+                            questReviewGoal.gameObject.SetActive(true);
+                            break;
                         }
-                        else
-                        {
-                            questReviewGoal.text = goal.description;
-                        }
-                        questReviewGoal.gameObject.SetActive(true);
-                        break;
                     }
+                }
+                else
+                {
+                    questReviewTitle.text = "目前没有任务";
+                    questReviewGoal.gameObject.SetActive(false);
                 }
             }
             else
             {
-                questReviewTitle.text = "目前没有任务";
-                questReviewGoal.gameObject.SetActive(false);
+                questReview?.SetActive(false);
             }
             // 展示时间Review
             if (Res.I.timeUnlock)
