@@ -46,18 +46,21 @@ namespace Scenario.Day1
 
         protected override void Start()
         {
-            Res.I.timeUnlock = false;       // 开始不解锁时间、合成、检视
-            Res.I.craftUnlock = false;
-            Res.I.qheckUnlock = false;
-            Res.I.playerLight.enabled = false;  // 开始时不允许开灯
-            Res.I.playerTorch?.SetActive(false);
-            underTheBed.enabled = false;    // 床底检测
-            stickPickup.enabled = false;    // 木棍拾取
-            cottonPickup.enabled = false;   // 棉花拾取
-            brickOutline.enabled = false;   // 开始时不准发现
-            brickTeleport.enabled = false;  // 开始不允许传送
+            if (isBeginWith)
+            {
+                Res.I.timeUnlock = false;       // 开始不解锁时间、合成、检视
+                Res.I.craftUnlock = false;
+                Res.I.qheckUnlock = false;
+                Res.I.playerLight.enabled = false;  // 开始时不允许开灯
+                Res.I.playerTorch?.SetActive(false);
+                underTheBed.enabled = false;    // 床底检测
+                stickPickup.enabled = false;    // 木棍拾取
+                cottonPickup.enabled = false;   // 棉花拾取
+                brickOutline.enabled = false;   // 开始时不准发现
+                brickTeleport.enabled = false;  // 开始不允许传送
             
-            base.Start();
+                base.Start();
+            }
         }
 
         protected override void OnEntry()

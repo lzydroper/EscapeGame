@@ -134,9 +134,16 @@ MonoBehaviour:
   InteractUI: {fileID: 0}
   outline: {fileID: 0}
   ActionText: {fileID: 0}
-  actionText: 
+  actionText: "\u6361\u8D77"
   inReach: 0
-  isAutoRelease: 0
+  isAutoRelease: 1
+  InteractCamera: {fileID: 0}
+  interactDistance: 3
+  lockAllInteract: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  CanInteract: 1
   itemToPickUp: {fileID: 11400000, guid: 69d529bc6ac3d50469b24ef0470b15f7, type: 2}
   amount: 1
 --- !u!114 &-4524069286884606827

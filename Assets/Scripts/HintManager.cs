@@ -97,6 +97,7 @@ public class HintManager : MonoBehaviour
         // AudioManager.Play("HintIn");
 
         Hint.SetActive(true);
+        yield return null;      // 因为contentSizeFitter，需要等一帧再显示
         yield return StartCoroutine(PlayPopupAnimation());
         // 持续显示
         if (isRemaining)

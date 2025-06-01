@@ -24,7 +24,7 @@ namespace Scenario
                 Debug.LogError("管理组件缺失");
                 return;
             }
-
+            InteractableObject.lockAllInteract = true;//先暂停交互
             // 注册事件监听
             DialogueManager.OnDialogueFinished += OnFirstDialogueFinished;
             InteractableObject.OnInteractAction += OnFirstInteract;//第一次按下e键交互的响应事件
@@ -41,7 +41,7 @@ namespace Scenario
         }
         private void OnFirstDialogueFinished()
         {
-            InteractableObject.I.lockAllInteract = true;//先暂停交互
+            
             //提示寻找信的任务，还没加
 
             StartBasicTraining();//开始新手教学
@@ -54,21 +54,21 @@ namespace Scenario
         }
         private IEnumerator BasicMovementTraining()
         {
-            HintManager.I.ShowHint(HintManager.HintType.Info, "", "使用WASD键移动角色", true);
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "使用WASD键移动角色", true);
             yield return new WaitUntil(() => Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0);
             HintManager.I.StopRemain();
 
-            HintManager.I.ShowHint(HintManager.HintType.Info, "", "按住Shift键奔跑", true);
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "按住Shift键奔跑", true);
             yield return new WaitUntil(() => (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)&& Input.GetKey(KeyCode.LeftShift));
             HintManager.I.StopRemain();
 
 
-            HintManager.I.ShowHint(HintManager.HintType.Info, "", "按空格键跳跃", true);
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "按空格键跳跃", true);
             yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Space));
             HintManager.I.StopRemain();
-            InteractableObject.I.lockAllInteract = false;//恢复交互
+            InteractableObject.lockAllInteract = false;//恢复交互
 
-            HintManager.I.ShowHint(HintManager.HintType.Info, "", "当物品高亮时，按E键交互", true);
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "当物品高亮时，按E键交互", true);
             yield return new WaitUntil(() => hasInteracted);
             HintManager.I.StopRemain();
         }
@@ -91,7 +91,7 @@ namespace Scenario
         private IEnumerator AdvancedInteractionTraining()
         {
 
-            HintManager.I.ShowHint(HintManager.HintType.Info, "", "使用鼠标滚轮选择物品，按Q键检视", true);
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "使用鼠标滚轮选择物品，按Q键检视", true);
             yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Q));
             HintManager.I.StopRemain();
             KeyPickUpIO.OnKeyPickedUp -= OnKeyPickedUp;

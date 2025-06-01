@@ -8,7 +8,7 @@ namespace Interactable
 {
     public class PlaceLadderIO : InteractableObject
     {
-        protected override void StartAddon()
+        void Reset()
         {
             isAutoRelease = true;
         }
@@ -17,7 +17,6 @@ namespace Interactable
         public Dialogue noLadder;
         public Item ladderItem;
         public GameObject ladder;
-        public bool isLadderPlaced;
         
         protected override async void Interact()
         {
@@ -33,7 +32,7 @@ namespace Interactable
 
                     if (result)
                     {
-                        isLadderPlaced = true;
+                        CanInteract = false;
                         ladder.SetActive(true);
                         InventoryManager.I.UseItem(ladderItem);
                     }
@@ -43,11 +42,6 @@ namespace Interactable
             {
                 Debug.Log(e.Message);
             }
-        }
-
-        protected override bool CanInteract()
-        {
-            return !isLadderPlaced;
         }
     }
 }

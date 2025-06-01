@@ -12,7 +12,7 @@ namespace Interactable
             ReleaseInteractionLock();
             if (amount == 0)
             {
-                io.isLadderPlaced = false;
+                io.CanInteract = true;
                 gameObject.SetActive(false);
             }
         }

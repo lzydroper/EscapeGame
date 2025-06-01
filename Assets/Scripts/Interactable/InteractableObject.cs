@@ -30,9 +30,11 @@ namespace Interactable
 
         [HideInInspector]
         public static Action OnInteractAction;//交互开始时的触达事件，不在inspector窗口显示，只是为了写代码方便添加的
-        public bool lockAllInteract=false;//新增暂停所有交互的功能
+        public static bool lockAllInteract=false;//新增暂停所有交互的功能
         [Header("剧情流程")]
         [Tooltip("每次调用Interact前会调用这个，每次触发后会清除所有listener")] public UnityEvent onInteract;
+        // 添加是否可交互的判断
+        public bool CanInteract = true;
         
         void Start()
         {
@@ -99,7 +101,7 @@ namespace Interactable
                 {
                     currentObjectHit = true; // 标记当前物体被击中
                     
-                    if (CanInteract() && !isAnyInteractionInProgress)
+                    if (CanInteract && !isAnyInteractionInProgress)
                     {
                         if (!inReach) // 如果之前不在范围内，现在进入了
                         {
@@ -209,18 +211,24 @@ namespace Interactable
 
         protected virtual void Update()
         {
-            if (lockAllInteract) return;
-            
-                HandleRaycastCheck();
+            if (lockAllInteract)
+            {
+                // 锁定期间强制关闭所有交互提示
+                if (inReach) DeactivateInteractionCue();
+                inReach = false;
+                return;
+            }
 
-                if (inReach && Input.GetButtonDown("Interact") && !isAnyInteractionInProgress)
-                {
-                    // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
-                    // outline.enabled = false;     // ✅ 移除
-                    // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
+            HandleRaycastCheck();
 
-                    StartInteract();
-                }
+            if (inReach && Input.GetButtonDown("Interact") && !isAnyInteractionInProgress)
+            {
+                // InteractUI.SetActive(false); // ✅ 移除：交互提示的关闭现在由 HandleRaycastCheck 和 StartInteract/ReleaseInteractionLock 管理
+                // outline.enabled = false;     // ✅ 移除
+                // if (ActionText != null) ActionText.gameObject.SetActive(false); // ✅ 移除
+
+                StartInteract();
+            }
             
         }
 
@@ -261,12 +269,6 @@ namespace Interactable
         {
             isOvered = true;
             isAnyInteractionInProgress = false;
-        }
-        
-        // 添加是否可交互的判断
-        protected virtual bool CanInteract()
-        {
-            return true;
         }
     }
 }

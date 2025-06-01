@@ -9,6 +9,7 @@ namespace Interactable
         private void Reset()
         {
             actionText = "捡起";
+            isAutoRelease = true;
         }
 
         [Header("拾取面板")]
