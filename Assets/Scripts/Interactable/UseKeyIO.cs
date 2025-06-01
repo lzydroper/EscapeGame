@@ -21,7 +21,7 @@ namespace Interactable
             {
                 if (InventoryManager.I.HadItem(itemKey) != 0) //没有钥匙提示找钥匙
                 {
-                    DialogueManager.I.SetDialogue(whereKey);
+                    DialogueManager.I.SetDialogue(whereKey);return;
                 }
                 else
                 {

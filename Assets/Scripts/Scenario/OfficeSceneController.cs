@@ -4,6 +4,8 @@ using Dialog;
 using Interactable;
 using PauseMenu;
 using UnityEngine.SceneManagement;
+using System;
+using UnityEngine.UI;
 
 namespace Scenario
 {
@@ -11,12 +13,17 @@ namespace Scenario
      * 办公室场景的线性流程控制(不使用scenario因为菜。。）
      * 流程为：入场对话=》移动教学=》玩家找钥匙=》找到钥匙捡起放到物品栏时开启物品栏教程=》打开柜子与信封交互开启结束对话=》跳转到下一场景
      */
-    public class OfficeSceneController:MonoBehaviour
+    public class OfficeSceneController : MonoBehaviour
     {
-        [Header("入场对话设置")]
+        [Header("对话设置")]
         public Dialogue startDialogue;
+        public Dialogue endDialogue;
+        Action OnSecondDialogFinished;
+        public Image background;//对话背景
 
-        private bool hasInteracted=false;
+        [Header("交互标记")]
+        private bool hasInteracted = false;
+
         private void Start()//场景被加载后执行
         {
             if (DialogueManager.I == null || HintManager.I == null)
@@ -41,7 +48,7 @@ namespace Scenario
         }
         private void OnFirstDialogueFinished()
         {
-            
+
             //提示寻找信的任务，还没加
 
             StartBasicTraining();//开始新手教学
@@ -59,7 +66,7 @@ namespace Scenario
             HintManager.I.StopRemain();
 
             HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "按住Shift键奔跑", true);
-            yield return new WaitUntil(() => (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0)&& Input.GetKey(KeyCode.LeftShift));
+            yield return new WaitUntil(() => (Input.GetAxis("Horizontal") != 0 || Input.GetAxis("Vertical") != 0) && Input.GetKey(KeyCode.LeftShift));
             HintManager.I.StopRemain();
 
 
@@ -79,9 +86,24 @@ namespace Scenario
         }
         private void OnLetterClick()
         {
-            // 淡出并加载下一场景
-            StartCoroutine(TransitionToNextScene());
-           
+            StartCoroutine(ChangeBackground());
+            LetterPickUpIO.OnLetterClick -= OnLetterClick;
+        }
+        private IEnumerator ChangeBackground()
+        {
+            yield return new WaitForSeconds(1);
+            //淡出
+            StartCoroutine(ScreenFader.I.FadeOut(1));
+            yield return new WaitForSeconds(1);
+            //换背景
+            background.gameObject.SetActive(true);
+            //淡入
+            StartCoroutine(ScreenFader.I.FadeIn(1));
+            yield return new WaitForSeconds(1);
+            //播放结束对话
+            DialogueManager.I.SetDialogue(endDialogue);
+            OnSecondDialogFinished = () => StartCoroutine(TransitionToNextScene());
+            DialogueManager.OnDialogueFinished += OnSecondDialogFinished;
         }
         private void OnKeyPickedUp()
         {
@@ -90,18 +112,16 @@ namespace Scenario
         }
         private IEnumerator AdvancedInteractionTraining()
         {
-
-            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "使用鼠标滚轮选择物品，按Q键检视", true);
-            yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.Q));
-            HintManager.I.StopRemain();
+            HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "使用鼠标滚轮选择物品，按Q键检视", false);
             KeyPickUpIO.OnKeyPickedUp -= OnKeyPickedUp;
+            yield return null;
         }
 
         private IEnumerator TransitionToNextScene()
         {
             StartCoroutine(ScreenFader.I.FadeOut(1));
             yield return new WaitForSeconds(1);
-            LetterPickUpIO.OnLetterClick -= OnLetterClick;
+            DialogueManager.OnDialogueFinished -= OnSecondDialogFinished;
             SceneManager.LoadScene("Dungeon");
         }
     }
