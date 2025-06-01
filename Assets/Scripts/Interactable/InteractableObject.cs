@@ -26,6 +26,7 @@ namespace Interactable
         
         [Header("射线交互")]
         public Camera InteractCamera; // ✅ 新增：用于设置当前使用的摄像机
+        protected Collider interactCollider;//用于控制只进行一次交互
         [SerializeField] private float interactDistance = 3f; // ✅ 射线交互距离
 
         [HideInInspector]
@@ -38,6 +39,7 @@ namespace Interactable
         
         void Start()
         {
+            interactCollider =GetComponent<Collider>();
             if (InteractUI == null)
             {
                 InteractUI = Res.I.GrabUI;

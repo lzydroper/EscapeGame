@@ -7,11 +7,11 @@ namespace Interactable
     {
         [Header("对话交互")]
         public bool disableAfterInteraction = true;
-        public Dialogue dialogue; 
+        public Dialogue dialogue;
 
         private void Awake()
         {
-            if(Res.I.Toolbar!=null) Res.I.Toolbar.SetActive(false);
+            if (Res.I.Toolbar!=null) Res.I.Toolbar.SetActive(false);
             // 自动获取Dialogue组件
             if (dialogue == null)
             {
@@ -31,6 +31,7 @@ namespace Interactable
 
             // 监听对话结束事件
             // 添加取消订阅，防止跨场景问题
+            /*
             Action handler = null;
             handler = () =>
             {
@@ -47,6 +48,13 @@ namespace Interactable
                 }
             };
             DialogueManager.OnDialogueFinished += handler;
+            */
+            //这个事件可以不订阅？因为对话管理中已经处理显示了？我想在对话过程中让物体消失（如果同时有事件可能会冲突我先注释了233
+            ReleaseInteractionLock();
+            if (disableAfterInteraction)
+            {
+                interactCollider.enabled = false;//停止后面其他交互检测
+            }
         }
     }
 }

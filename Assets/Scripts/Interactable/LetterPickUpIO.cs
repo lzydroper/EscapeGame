@@ -11,11 +11,9 @@ namespace Interactable
         protected override void Interact()
         {
             base.Interact();
-            DialogueManager.OnDialogueFinished += () =>
-            {
-                OnLetterClick?.Invoke();
-                Debug.Log("信封被点击事件已触发");
-            };
+            OnLetterClick?.Invoke();
+            Debug.Log("信封被点击事件已触发");
+            transform.parent.gameObject.SetActive(false);
         }
     }
 }

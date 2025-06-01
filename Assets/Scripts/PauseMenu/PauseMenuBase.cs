@@ -30,7 +30,7 @@ namespace PauseMenu
                 Res.I.menuState == MenuState.OPENING) 
                 return;
             Res.I.menuState = MenuState.OPENING;
-
+            Res.I.HUDMain.SetActive(false);
             Time.timeScale = 0f;
             isPaused = true;
 
@@ -47,7 +47,7 @@ namespace PauseMenu
                 Res.I.menuState == MenuState.CLOSED) 
                 return;
             Res.I.menuState = MenuState.CLOSED;
-
+            Res.I.HUDMain.SetActive(true);
             Time.timeScale = 1f;
             isPaused = false;
 
