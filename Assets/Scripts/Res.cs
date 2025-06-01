@@ -40,6 +40,7 @@ public class Res : MonoBehaviour
     public GameObject GrabUI;
     public GameObject LeaveUI;
     public GameObject Toolbar;
+    [Tooltip("物品被选中时临时展示自己的名字的时间")] public float itemShowNameTime = 2.5f;
     [Header("预制体")]
     public GameObject SoundTriggerPrefab;
     [Header("菜单")]

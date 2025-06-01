@@ -26,6 +26,8 @@ namespace Inventory
                 if (selectedSlotIndex >= 0) slots[selectedSlotIndex].Deselect();
                 selectedSlotIndex = slotIndex;
                 slots[selectedSlotIndex].Select();
+                // 临时展示一下自己的名字
+                itemInSlots[selectedSlotIndex].ShowNameForAWhile();
             }
         }
 

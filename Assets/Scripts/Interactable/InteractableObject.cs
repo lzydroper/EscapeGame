@@ -7,14 +7,16 @@ namespace Interactable
 {
     public abstract class InteractableObject : MonoBehaviour
     {
-        public static InteractableObject I;
-        void Awake()
-        {
-            I = this;
-        }
+        // public static InteractableObject I;
+        // void Awake()
+        // {
+        //     I = this;
+        //     Init();
+        // }
         [Header("基本")]
         public GameObject InteractUI;
         public Outline outline;
+        public bool outlineControlable = true;
         public TMP_Text ActionText;
         public string actionText;
         [HideInInspector]//防止乱点
@@ -39,7 +41,7 @@ namespace Interactable
         // 添加是否可交互的判断
         public bool CanInteract = true;
         
-        void Start()
+        void Awake()
         {
             interactCollider =GetComponent<Collider>();
             if (InteractUI == null)
@@ -152,7 +154,7 @@ namespace Interactable
             {
                 InteractUI.SetActive(true);
             }
-            if (outline != null)
+            if (outline != null & outlineControlable)
             {
                 outline.enabled = true;
             }
@@ -173,7 +175,7 @@ namespace Interactable
             {
                 InteractUI.SetActive(false);
             }
-            if (outline != null)
+            if (outline != null && outlineControlable)
             {
                 outline.enabled = false;
             }
@@ -245,7 +247,7 @@ namespace Interactable
             // 当开始交互时，通常会隐藏交互提示，因为玩家已经“选择”了这个物体
             DeactivateInteractionCue(); // ✅ 新增：开始交互时隐藏提示
             inReach = false; // ✅ 新增：一旦开始交互，就认为不再是“仅仅在范围内”，而是“正在交互”
-            Debug.Log("交互对象：" + gameObject.name);   // 调试
+            // Debug.Log("交互对象：" + gameObject.name);   // 调试
 
             try
             {
@@ -276,6 +278,19 @@ namespace Interactable
         {
             isOvered = true;
             isAnyInteractionInProgress = false;
+        }
+        
+        // 夺取Outline并强迫开启
+        public void ControlOutline()
+        {
+            outlineControlable = false;
+            outline.enabled = true;
+        }
+        // 还原Outline
+        public void BackOutline()
+        {
+            outlineControlable = true;
+            outline.enabled = false;
         }
     }
 }

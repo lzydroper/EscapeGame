@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -96,6 +97,19 @@ namespace Inventory
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            nameDescribe.SetActive(false);
+        }
+
+        // 临时展示一下自己的名字
+        public void ShowNameForAWhile()
+        {
+            if (item != InventoryManager.I.emptyItem)
+                StartCoroutine(ShowName());
+        }
+        IEnumerator ShowName()
+        {
+            nameDescribe.SetActive(true);
+            yield return new WaitForSeconds(Res.I.itemShowNameTime);
             nameDescribe.SetActive(false);
         }
     }

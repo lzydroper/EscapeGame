@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections;
 using TMPro;
 
+public enum TimePeriod { Day, Night } // 时间段枚举：白日，夜晚
 public class TimeManager : MonoBehaviour
 {
     #region Singleton 单例
@@ -12,8 +13,6 @@ public class TimeManager : MonoBehaviour
         I = this;
     }
     #endregion
-
-    public enum TimePeriod { Day, Night } // 时间段枚举：白日，夜晚
 
     [Header("时间设置")]
     [Tooltip("一整天（白天+黑夜）的总时长（真实时间分钟数）。")]
@@ -197,6 +196,29 @@ public class TimeManager : MonoBehaviour
         timePeriod = TimePeriod.Night; // 确保我们在当前日的夜晚时间段
         secondsInPeriod = secondsPerPeriod - 0.25f; // 保证差不多可以触发来到第二天的通知
         triggerInPeriod = true; // 假设警告已经触发过了
+    }
+    
+    /// <summary>
+    /// 跳到k天后的指定时间段（前面一点）
+    /// </summary>
+    public void SkipDay(TimePeriod period, int k = 0)
+    {
+        int judge = day + k;        // 防止跳到不合法时间
+        if (judge < 0 || judge > 7) return;
+        // 跳到k-1天后的晚上的前面一点
+        if (period == TimePeriod.Day)
+        {
+            day += k - 1;
+            SkipToNextDay();
+        }
+        // 跳到k天后的白天快到晚上
+        else
+        {
+            day += k;
+            timePeriod = TimePeriod.Day; // 确保我们在当前日的夜晚时间段
+            secondsInPeriod = secondsPerPeriod - 0.25f; // 保证差不多可以触发来到第二天的通知
+            triggerInPeriod = true; // 假设警告已经触发过了
+        }
     }
     
     [ContextMenu("跳跃至下一时段")]

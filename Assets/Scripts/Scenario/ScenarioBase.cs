@@ -1,11 +1,15 @@
+using System;
 using System.Collections;
+using System.Threading.Tasks;
+using Interactable;
 using UnityEngine;
 
 namespace Scenario
 {
     public abstract class ScenarioBase : MonoBehaviour
     {
-        [Header("流程控制基础设置")]
+        [Header("流程控制基础设置")] 
+        public int process;
         public bool isBeginWith = false;
         public ScenarioBase nextScenario;
 
@@ -51,5 +55,30 @@ namespace Scenario
         }
 
         protected virtual void OnEnd() { }
+        
+        protected async Task AwaitOutline(InteractableObject io)
+        {
+            try
+            {
+                // 小等一会，防止组件还没赋值
+                await AwaiterExtensions.WaitForSeconds(0.1f);
+                io.ControlOutline();
+                await AwaiterExtensions.WaitForEventOnce(io);
+                io.BackOutline();
+            }
+            catch (Exception e)
+            {
+                print(e.StackTrace);
+            }
+        }
+        
+        protected virtual void Init() {}
+
+        [ContextMenu("强制开始剧情")]
+        public void ForceStartScenario()
+        {
+            Init();
+            Entry();
+        }
     }
 }

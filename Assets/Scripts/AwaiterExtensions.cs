@@ -1,6 +1,8 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Dialog;
+using Interactable;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -82,10 +84,15 @@ public static class AwaiterExtensions
             await Task.Yield();
     }
 
+    public static Task WaitForEventOnce(InteractableObject io)
+    {
+        return WaitForEventOnce(io.OnInteractPlayed);
+    }
+
     /// <summary>
     /// 等待某个 UnityEvent 被触发一次（仅等待一次）
     /// </summary>
-    public static Task WaitForEventOnce(UnityEvent unityEvent)
+    public static Task WaitForEventOnce(UnityEvent unityEvent, Action addon = null)
     {
         var tcs = new TaskCompletionSource<bool>();
         UnityAction action = null;
@@ -93,6 +100,7 @@ public static class AwaiterExtensions
         {
             unityEvent.RemoveListener(action);
             tcs.TrySetResult(true);
+            addon?.Invoke();
         };
         unityEvent.AddListener(action);
         return tcs.Task;
@@ -112,6 +120,16 @@ public static class AwaiterExtensions
         };
         add(handler);
         return tcs.Task;
+    }
+    
+    /// <summary>
+    /// 等待Event Action Invoke
+    /// </summary>
+    public static Task WaitForDialogueFinished()
+    {
+        return WaitForEventOnce(
+            h => DialogueManager.OnDialogueFinished += h,
+            h => DialogueManager.OnDialogueFinished -= h);
     }
 
     /// <summary>

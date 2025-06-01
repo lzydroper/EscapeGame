@@ -16,13 +16,15 @@ public class HintManager : MonoBehaviour
         public readonly string title;
         public readonly string content;
         public readonly bool isRemain;
+        public readonly Sprite sprite;
 
-        public HintData(HintType type, string title, string content, bool isRemain)
+        public HintData(HintType type, string title, string content, bool isRemain, Sprite sprite = null)
         {
             this.type = type;
             this.title = title;
             this.content = content;
             this.isRemain = isRemain;
+            this.sprite = sprite;
         }
     }
     
@@ -49,15 +51,15 @@ public class HintManager : MonoBehaviour
     private bool isRemaining;
 
     public enum HintType { Info, Warning, Error }
-
-    public void ShowHint(string content, bool isRemain = false)
+    
+    public void ShowHint(string content, bool isRemain = false, Sprite sprite = null)
     {
-        ShowHint(HintType.Info, "提示", content, isRemain);
+        ShowHint(HintType.Info, "提示", content, isRemain, sprite);
     }
     
-    public void ShowHint(HintType type, string title, string content, bool isRemain = false)
+    public void ShowHint(HintType type, string title, string content, bool isRemain = false, Sprite sprite = null)
     {
-        hintQueue.Enqueue(new HintData(type, title, content, isRemain));
+        hintQueue.Enqueue(new HintData(type, title, content, isRemain, sprite));
         TryShowNext();
     }
 
@@ -89,7 +91,7 @@ public class HintManager : MonoBehaviour
         isRemaining = data.isRemain;
 
         // 设置 UI
-        iconImage.sprite = GetIconForType(data.type);
+        iconImage.sprite = data.sprite == null ? GetIconForType(data.type) : data.sprite;
         titleText.text = data.title;
         contentText.text = "   " + data.content;
 

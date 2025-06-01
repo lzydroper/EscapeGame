@@ -121,7 +121,7 @@ namespace Dialog
                 }
                 
                 dialogs = parsedDialogs.ToArray();
-                Debug.Log($"Loaded {dialogs.Length} dialogs");
+                // Debug.Log($"Loaded {dialogs.Length} dialogs");
             }
         }
         

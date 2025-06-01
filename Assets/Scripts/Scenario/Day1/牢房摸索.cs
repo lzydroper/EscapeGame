@@ -39,7 +39,6 @@ namespace Scenario.Day1
         public float waitTime3 = 2.5f;
         public Dialogue LaoBiDengDialogue;  // 老毕登敲门的对话
         public string TeleportHint;
-        public Outline brickOutline;        // 砖头高亮
         public InteractableObject brickTeleport;    // 砖头IO
         public float waitTime4 = 2.5f;
         public Dialogue teleportDialogue;   // 进入地道的对话
@@ -57,7 +56,7 @@ namespace Scenario.Day1
                 underTheBed.enabled = false;    // 床底检测
                 stickPickup.enabled = false;    // 木棍拾取
                 cottonPickup.enabled = false;   // 棉花拾取
-                brickOutline.enabled = false;   // 开始时不准发现
+                brickTeleport.outlineControlable = false;   // 抢夺outline控制权
                 brickTeleport.enabled = false;  // 开始不允许传送
             
                 base.Start();
@@ -166,11 +165,11 @@ namespace Scenario.Day1
                 () =>
                 {
                     HintManager.I.ShowHint(TeleportHint);
-                    brickOutline.enabled = true;
                     brickTeleport.enabled = true;
                     brickTeleport.onInteract.AddListener(
                         () =>
                         {
+                            brickTeleport.outlineControlable = true;    // 归还控制权
                             StartCoroutine(TeleportBrick());
                         });
                 });

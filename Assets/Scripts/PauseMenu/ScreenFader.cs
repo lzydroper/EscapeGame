@@ -21,7 +21,7 @@ namespace PauseMenu
 
         public IEnumerator FadeOut(float duration = fadeOutTime)
         {
-            Debug.Log("淡出");
+            // Debug.Log("淡出");
             float time = 0f;
             while (time < duration)
             {
@@ -34,7 +34,7 @@ namespace PauseMenu
 
         public IEnumerator FadeIn(float duration = fadeInTime)
         {
-            Debug.Log("淡入");
+            // Debug.Log("淡入");
             float time = 0f;
             while (time < duration)
             {

@@ -38,6 +38,7 @@ namespace Dialog
         public int curIndex;
         public bool isAnimating;
         public bool autoPlay;
+        public bool lockMovement = true;
         
         public void SetDialogue(Dialogue dialogue, bool auto = false, bool play = true)
         {
@@ -67,7 +68,8 @@ namespace Dialog
                 // 限制玩家操作（但感觉直接disable更好？）
                 Res.I.HUDMain.SetActive(false);
                 Res.I.Toolbar.SetActive(false);
-                Res.I.playerController.LockAll();
+                if (lockMovement)
+                    Res.I.playerController.LockAll();
             }
         }
 
@@ -90,7 +92,6 @@ namespace Dialog
                 Res.I.Toolbar.SetActive(true);
                 Res.I.playerController.UnlockAll();
             }
-           
         }
 
         IEnumerator ShowDialogueAnimation()
@@ -217,6 +218,9 @@ namespace Dialog
 
         void Update()
         {
+            // 如果正在暂停，拒绝交互
+            if (Res.I.menuState == MenuState.OPENING)
+                return;
             // 当正在播放时，
             // 如果正在显示动画，打断动画并立即显示全部文字；
             // 如果没有在显示动画，则说明播放完成，进入下一段播放

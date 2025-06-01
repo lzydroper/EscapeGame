@@ -19,7 +19,7 @@ namespace Interactable
         {
             try
             {
-                if (TimeManager.I.timePeriod == TimeManager.TimePeriod.Day)
+                if (TimeManager.I.timePeriod == TimePeriod.Day)
                 {
                     DialogueManager.I.SetDialogue(tooEarlyToSleep);
                     
