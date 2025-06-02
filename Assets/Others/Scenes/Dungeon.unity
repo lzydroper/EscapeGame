@@ -702938,6 +702938,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1227275777}
     - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: openTheGate
+      value: 
+      objectReference: {fileID: 8300000, guid: 12bccba630a2c6242a46e8bad5aa118b, type: 3}
+    - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
       propertyPath: playerLight
       value: 
       objectReference: {fileID: 2098615420}
