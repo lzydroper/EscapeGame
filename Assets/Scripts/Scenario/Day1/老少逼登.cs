@@ -2,7 +2,6 @@ using System;
 using Dialog;
 using Interactable;
 using Inventory;
-using UnityEngine;
 using ae = AwaiterExtensions;
 using io = Interactable.InteractableObject;
 /*
@@ -97,6 +96,10 @@ namespace Scenario.Day1
                 process++;
                 await AwaitOutline(BedIO);
                 HintManager.I.StopRemain();
+
+                // 等待醒来
+                process++;
+                await ae.WaitForEventOnce(BedIO.OnInteractFinished);
                 End();
                 process++;
             }

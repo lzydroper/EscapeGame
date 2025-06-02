@@ -19,13 +19,16 @@ namespace Scenario
         protected virtual void Start()
         {
             if (isBeginWith)
+            {
                 Entry();
+            }
         }
 
         public void Entry()
         {
             Debug.Log($"[Scenario] 开始执行：{gameObject.name}");
             state = ScenarioState.Running;
+            Init();
             OnEntry();
         }
 

@@ -9,10 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16d5fb2497a24d929976736db417d2f3, type: 3}
-  m_Name: TestGoal1
+  m_Script: {fileID: 11500000, guid: b5b2a923a1844a09ac0c05697ed9c705, type: 3}
+  m_Name: "\u8721\u70DB"
   m_EditorClassIdentifier: 
-  description: "\u6536\u96C6\u9AB7\u9AC5\u5934"
-  item: {fileID: 11400000, guid: 69d529bc6ac3d50469b24ef0470b15f7, type: 2}
-  currentAmount: 0
-  requiredAmount: 10
+  itemName: "\u8721\u70DB"
+  itemDescribe: 
+  sprite: {fileID: 0}
+  maxStacked: 1
+  throwable: 0
+  throwPrefab: {fileID: 0}
+  usable: 0
+  onUse:
+    m_PersistentCalls:
+      m_Calls: []

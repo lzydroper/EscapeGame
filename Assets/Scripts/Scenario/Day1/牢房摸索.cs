@@ -168,10 +168,12 @@ namespace Scenario.Day1
                 {
                     HintManager.I.ShowHint(TeleportHint);
                     brickTeleport.enabled = true;
+                    brickTeleport.outline.enabled = true;
                     brickTeleport.onInteract.AddListener(
                         () =>
                         {
                             brickTeleport.outlineControlable = true;    // 归还控制权
+                            brickTeleport.outline.enabled = false;
                             StartCoroutine(TeleportBrick());
                         });
                 });

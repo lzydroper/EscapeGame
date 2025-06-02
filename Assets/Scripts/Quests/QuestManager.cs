@@ -36,14 +36,14 @@ namespace Quests
             }
         }
         
-        // private void Update()
-        // {
-        //     // 不管了，一直查就对了，可定不会出错的，卡了就是电脑不行
-        //     foreach (var quest in questsAccepted)
-        //     {
-        //         quest.CheckProgress();
-        //     }
-        // }
+        private void Update()
+        {
+            // 不管了，一直查就对了，可定不会出错的，卡了就是电脑不行
+            foreach (var quest in questsAccepted)
+            {
+                quest.CheckProgress();
+            }
+        }
         
         public void AcceptQuest(string id)
         {
@@ -53,6 +53,7 @@ namespace Quests
             {
                 quest.Accept();
                 questsAccepted.Add(quest);
+                HintManager.I.ShowHint($"接取任务：{quest.title}");
             }
         }
 
