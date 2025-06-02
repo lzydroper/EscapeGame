@@ -59,7 +59,6 @@ namespace Interactable
                 outline = GetComponent<Outline>();
                 if (outline == null)
                     outline = gameObject.AddComponent<Outline>();
-                Debug.Log($"{gameObject.name} 的 Outline 状态：{outline != null}");
                 outline.OutlineMode = Outline.Mode.OutlineAll;
                 outline.OutlineColor = Color.yellow;
                 outline.OutlineWidth = 5f;
