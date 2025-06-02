@@ -126,10 +126,31 @@ namespace Dialog
             isAnimating = true;
             _content.text = "";
             string content = curDialogue.dialogs[curIndex].content;
-            foreach (char c in content)
+            int i = 0;
+            while (i < content.Length)
             {
                 if (!isAnimating) break;
-                _content.text += c;
+
+                // 如果遇到标签，直接跳到标签后第一个“字”显示
+                if (content[i] == '<')
+                {
+                    // 复制标签
+                    while (i < content.Length && content[i] != '>') 
+                    {
+                        _content.text += content[i];
+                        i++;
+                    }
+
+                    if (i < content.Length && content[i] == '>')
+                    {
+                        _content.text += content[i]; // 加上 '>'
+                        i++;
+                    }
+                }
+
+                // 正常字符
+                _content.text += content[i];
+                i++;
                 yield return new WaitForSeconds(wordWaitingTime);
             }
             if (autoPlay)
