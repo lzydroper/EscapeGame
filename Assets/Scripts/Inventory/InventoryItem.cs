@@ -103,7 +103,7 @@ namespace Inventory
         // 临时展示一下自己的名字
         public void ShowNameForAWhile()
         {
-            if (item != InventoryManager.I.emptyItem)
+            if (item != InventoryManager.I.emptyItem && isActiveAndEnabled)
                 StartCoroutine(ShowName());
         }
         IEnumerator ShowName()

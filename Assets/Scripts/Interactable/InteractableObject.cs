@@ -38,6 +38,7 @@ namespace Interactable
         [Header("剧情流程")]
         [Tooltip("每次调用Interact前会调用这个，每次触发后会清除所有listener")] public UnityEvent onInteract;
         [Tooltip("每次调用Interact前会调用这个，适用Awaiter")] public UnityEvent OnInteractPlayed;
+        [Tooltip("每次调用Interact后会调用这个，适用Awaiter")] public UnityEvent OnInteractFinished;
         // 添加是否可交互的判断
         public bool CanInteract = true;
         
@@ -278,6 +279,8 @@ namespace Interactable
         {
             isOvered = true;
             isAnyInteractionInProgress = false;
+            
+            OnInteractFinished.Invoke();
         }
         
         // 夺取Outline并强迫开启

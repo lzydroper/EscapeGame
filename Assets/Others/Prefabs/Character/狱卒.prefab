@@ -75,7 +75,7 @@ MonoBehaviour:
   viewAngle: 120
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   detectionCooldown: 2
   hearingCooldown: 1.5
   patrolPoints:

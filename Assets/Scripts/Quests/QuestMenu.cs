@@ -54,9 +54,10 @@ namespace Quests
             ClearQuestUI();
             if (QuestManager.I.questsAccepted.Count > 0)
             {
-                MySelectedButton deafault;
+                MySelectedButton _default = null;
                 foreach (var quest in QuestManager.I.questsAccepted)
                 {
+                    // Debug.Log("显示："+quest.title);
                     QuestItem item = Instantiate(questItemPrefab, questListParent).GetComponent<QuestItem>();
                     item.title.text = quest.title;
 
@@ -68,11 +69,12 @@ namespace Quests
 
                     if (quest == QuestManager.I.questsAccepted[0])
                     {
-                        deafault = btn;
-                        myToggleBtnGroup.SelectButton(deafault); // 默认选中第一个任务
+                        _default = btn;
                     }
                 }
                 trackToggleButton.gameObject.SetActive(true);
+                myToggleBtnGroup.SelectButton(_default); // 默认选中第一个任务
+                ShowQuestDetail(QuestManager.I.questsAccepted[0]);
             }
             else
             {

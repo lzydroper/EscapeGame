@@ -60,7 +60,7 @@ namespace Dialog
             OnDialoguePlayed?.Invoke();
             isPlaying = true;
             _dialogueBox.gameObject.SetActive(true);
-            Debug.Log("开始对话");
+            // Debug.Log("开始对话");
             NextPage();
 
             if(Res.I is not null)

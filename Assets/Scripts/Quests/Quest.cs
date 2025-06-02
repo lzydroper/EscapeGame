@@ -6,11 +6,11 @@ namespace Quests
     public enum QuestStatus { NotStarted, InProgress, ReadyToComplete, Completed }
 
     [System.Serializable]
-    public class Quest
+    public class Quest : MonoBehaviour
     {
         public string id;
         public string title;
-        public string description;
+        [TextArea(3, 10)] public string description;
         public List<QuestGoal> goals = new();
         public QuestStatus status = QuestStatus.NotStarted;
 
@@ -37,12 +37,13 @@ namespace Quests
                 if (!goal.isCompleted)
                 {
                     status = QuestStatus.InProgress;    // 后续如果发现任务又没完成（物品数量不够），就退化到任务中
+                    // 因为是按顺序来的，所以应该不会前一个没完成后一个成功的问题，吧大概
                     return;
                 }
             }
 
             status = QuestStatus.ReadyToComplete;
-            Debug.Log($"任务【{title}】已完成，等待交付");  // rider喜欢提示开销较大方法调用，但是不管了
+            // Debug.Log($"任务【{title}】已完成，等待交付");  // rider喜欢提示开销较大方法调用，但是不管了
         }
 
         public void Deliver()
@@ -52,7 +53,7 @@ namespace Quests
                 status = QuestStatus.Completed;
                 foreach (var goal in goals)
                     goal.Deliver();
-                Debug.Log($"任务【{title}】交付成功");
+                HintManager.I.ShowHint($"任务【{title}】交付成功");
             }
         }
     }

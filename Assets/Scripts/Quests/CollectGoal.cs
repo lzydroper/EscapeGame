@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Quests
 {
-    [CreateAssetMenu(fileName = "CollectGoal", menuName = "CollectGoal", order = 0)]
+    [System.Serializable]
     public class CollectGoal : QuestGoal
     {
         public Item item;

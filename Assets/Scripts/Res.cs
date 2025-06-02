@@ -55,4 +55,6 @@ public class Res : MonoBehaviour
     [Tooltip("检视功能是否开启？")] public bool qheckUnlock;
     [Tooltip("合成功能是否开启？")] public bool craftUnlock;
     [Tooltip("任务功能是否开启？")] public bool questUnlock;
+    [Header("小飞棍相关")] 
+    public AudioClip openTheGate;
 }

@@ -16,6 +16,7 @@ namespace Interactable
         private IEnumerator Teleport()
         {
             Res.I.playerController.LockAll();
+            AudioManager.I.bgs_play(Res.I.openTheGate);
             yield return ScreenFader.I.FadeOut();
             ReleaseInteractionLock();
             Res.I.playerController.Teleport(target);

@@ -78,7 +78,6 @@ namespace Scenario.Day1
         {
             // 先等一会在说好他妈黑啊
             yield return new WaitForSeconds(waitTime1);
-            DialogueManager.I.lockMovement = false;
             DialogueManager.I.SetDialogue(tooDarkDialogue);
             underTheBed.enabled = true; // 允许检测床底
             underTheBed.onTrigger.AddListener(SearchUnderTheBed);
@@ -90,7 +89,6 @@ namespace Scenario.Day1
             underTheBed.isFinished = true;
             stickPickup.enabled = true;
             stickPickup.onInteract.AddListener(GetStick);
-            DialogueManager.I.lockMovement = false;
             DialogueManager.I.SetDialogue(underTheBedDialogue);
             DialogueManager.I.SubscribeFinishOnce(
                 () =>
@@ -103,7 +101,6 @@ namespace Scenario.Day1
         {
             // 捡起以后继续哔哔赖赖，然后打开检视功能，提示可以检视
             // 修改剧本逻辑，捡起木棍以后对话内提示去瞅瞅床上
-            DialogueManager.I.lockMovement = false;
             DialogueManager.I.SetDialogue(getStickDialogue);
             DialogueManager.I.SubscribeFinishOnce(
                 () =>
@@ -118,7 +115,6 @@ namespace Scenario.Day1
         void GetCotton()
         {
             // 先哔哔赖赖，等一会后提示合成
-            DialogueManager.I.lockMovement = false;
             DialogueManager.I.SetDialogue(getCottonDialogue);
             DialogueManager.I.SubscribeFinishOnce(
                 () =>
@@ -172,10 +168,12 @@ namespace Scenario.Day1
                 {
                     HintManager.I.ShowHint(TeleportHint);
                     brickTeleport.enabled = true;
+                    brickTeleport.outline.enabled = true;
                     brickTeleport.onInteract.AddListener(
                         () =>
                         {
                             brickTeleport.outlineControlable = true;    // 归还控制权
+                            brickTeleport.outline.enabled = false;
                             StartCoroutine(TeleportBrick());
                         });
                 });
@@ -185,7 +183,6 @@ namespace Scenario.Day1
         {
             // 穿越结束，第一段剧情完结
             yield return new WaitForSeconds(waitTime4);
-            DialogueManager.I.lockMovement = false;
             DialogueManager.I.SetDialogue(teleportDialogue);
             End();
         }
