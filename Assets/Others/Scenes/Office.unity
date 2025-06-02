@@ -203,7 +203,6 @@ GameObject:
   - component: {fileID: 52460339}
   - component: {fileID: 52460343}
   - component: {fileID: 52460342}
-  - component: {fileID: 52460344}
   - component: {fileID: 52460345}
   m_Layer: 0
   m_Name: Book
@@ -289,15 +288,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b78f64d606b8c14b8b0b72b51ce6000, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InteractUI: {fileID: 0}
-  outline: {fileID: 52460344}
+  InteractUI: {fileID: 374074782}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 0
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 2
-  sphereRadius: 0.25
+  interactDistance: 3
+  sphereRadius: 0.05
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -322,24 +322,6 @@ MonoBehaviour:
   textFile: {fileID: 4900000, guid: 28b1634dc7ccf3e448342b3ff351085d, type: 3}
   dialogs: []
   spriteMaps: []
---- !u!114 &52460344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 52460338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.98490566, g: 0.8855138, b: 0.31777143, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!65 &52460345
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -977,9 +959,17 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1934610794293013891, guid: a14739916dd62c34d8e9a3c45706aa09, type: 3}
+      propertyPath: m_Radius
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 3540286825797146835, guid: a14739916dd62c34d8e9a3c45706aa09, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3729014689249293296, guid: a14739916dd62c34d8e9a3c45706aa09, type: 3}
+      propertyPath: m_Radius
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 4465310212003162326, guid: a14739916dd62c34d8e9a3c45706aa09, type: 3}
       propertyPath: m_LocalScale.x
@@ -2125,6 +2115,7 @@ MonoBehaviour:
   curIndex: 0
   isAnimating: 0
   autoPlay: 0
+  lockMovement: 1
   isPlaying: 0
   isDebugMode: 0
 --- !u!82 &592317537
@@ -2499,24 +2490,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4629301, y: 0.36269385, z: 0.11994985}
   m_Center: {x: -0.018468134, y: -0.0000010825518, z: 0.06549718}
---- !u!114 &680824221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 680824216}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.8415094, g: 0.7502313, b: 0.41757914, a: 1}
-  outlineWidth: 8
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!114 &680824230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2529,15 +2502,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 197082c6f14e0e54d802af8bc21923f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InteractUI: {fileID: 0}
-  outline: {fileID: 680824221}
+  InteractUI: {fileID: 374074782}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 1
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 1
-  sphereRadius: 0.25
+  interactDistance: 3
+  sphereRadius: 0.05
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -7427,8 +7401,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.016110225, y: 0.0038800172, z: 0.0047436072}
-  m_Center: {x: 0.0000000071479165, y: -0.0019576345, z: 0.0009399173}
+  m_Size: {x: 0.016110225, y: 0.008251944, z: 0.0047436072}
+  m_Center: {x: 0.000000007152122, y: -0.0041435254, z: 0.0009399139}
 --- !u!1 &1198605641
 GameObject:
   m_ObjectHideFlags: 0
@@ -7891,7 +7865,6 @@ GameObject:
   - component: {fileID: 1326351734}
   - component: {fileID: 1326351740}
   - component: {fileID: 1326351739}
-  - component: {fileID: 1326351738}
   - component: {fileID: 1326351737}
   - component: {fileID: 1326351736}
   - component: {fileID: 1326351735}
@@ -7929,15 +7902,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10dbe4140edf22e41b6de11e6125d399, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InteractUI: {fileID: 0}
-  outline: {fileID: 1326351738}
+  InteractUI: {fileID: 374074782}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 0
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 1.2
-  sphereRadius: 0.25
+  interactDistance: 3
+  sphereRadius: 0.05
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -7947,7 +7921,7 @@ MonoBehaviour:
   CanInteract: 1
   holdPosition: {fileID: 1095089307}
   maxHoldDistance: 3
-  holdDistance: 1.5
+  holdDistance: 1
 --- !u!65 &1326351736
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7996,24 +7970,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &1326351738
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1326351733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.87169814, g: 0.82272077, b: 0.52466357, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!23 &1326351739
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8076,7 +8032,6 @@ GameObject:
   - component: {fileID: 1339445860}
   - component: {fileID: 1339445859}
   - component: {fileID: 1339445861}
-  - component: {fileID: 1339445862}
   - component: {fileID: 1339445863}
   m_Layer: 0
   m_Name: DoorLeft
@@ -8164,14 +8119,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
-  outline: {fileID: 1339445862}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 0
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 1.5
-  sphereRadius: 0.25
+  interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -8183,24 +8139,6 @@ MonoBehaviour:
   triggerName: DoorOpen
   interactionSound: {fileID: 8300000, guid: 9f52acc6c3c74fa40adbe63a3cf67170, type: 3}
   oneTimeInteraction: 1
---- !u!114 &1339445862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1339445857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.93207544, g: 0.81460744, b: 0.37810603, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!65 &1339445863
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8220,8 +8158,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0006757952, y: 0.006649699, z: 0.0028910078}
-  m_Center: {x: 0.00035655123, y: 0.000036552487, z: -0.0036029997}
+  m_Size: {x: 0.0006757954, y: 0.006649699, z: 0.005132379}
+  m_Center: {x: 0.00035655298, y: 0.000036552487, z: -0.002482335}
 --- !u!1 &1344057818 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 202890368777136711, guid: ba503445abfd074409656ecb871351df, type: 3}
@@ -9688,9 +9626,6 @@ PrefabInstance:
       addedObject: {fileID: 1667282661}
     - targetCorrespondingSourceObject: {fileID: 8637486020139793775, guid: 0070a9a132adbb14b888ab2f131bbc98, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1667282665}
-    - targetCorrespondingSourceObject: {fileID: 8637486020139793775, guid: 0070a9a132adbb14b888ab2f131bbc98, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1667282669}
   m_SourcePrefab: {fileID: 100100000, guid: 0070a9a132adbb14b888ab2f131bbc98, type: 3}
 --- !u!1 &1667282660 stripped
@@ -9724,24 +9659,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8977173142743410645, guid: 0070a9a132adbb14b888ab2f131bbc98, type: 3}
   m_PrefabInstance: {fileID: 1667282659}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1667282665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1667282660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.82641506, g: 0.7688942, b: 0.30405825, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!114 &1667282669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9755,14 +9672,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
-  outline: {fileID: 1667282665}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 1
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 0.8
-  sphereRadius: 0.2
+  interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -10582,7 +10500,6 @@ GameObject:
   - component: {fileID: 1822002252}
   - component: {fileID: 1822002254}
   - component: {fileID: 1822002253}
-  - component: {fileID: 1822002256}
   - component: {fileID: 1822002257}
   - component: {fileID: 1822002259}
   m_Layer: 0
@@ -10657,24 +10574,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1822002251}
   m_Mesh: {fileID: 2059089154440119944, guid: 50c72b95a291aef4497ed62ea35170e2, type: 3}
---- !u!114 &1822002256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1822002251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 0.85660374, g: 0.7732896, b: 0.19879664, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!65 &1822002257
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10694,8 +10593,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0021616684, y: 0.0009990479, z: 0.0014598583}
-  m_Center: {x: 0.0004107892, y: -0.000038932776, z: -0.001146899}
+  m_Size: {x: 0.0021616681, y: 0.0009990479, z: 0.0008904798}
+  m_Center: {x: 0.0004107905, y: -0.000038932776, z: -0.0014315994}
 --- !u!114 &1822002259
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10709,14 +10608,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   InteractUI: {fileID: 0}
-  outline: {fileID: 1822002256}
+  outline: {fileID: 0}
+  outlineControlable: 1
   ActionText: {fileID: 0}
   actionText: 
   inReach: 0
   isAutoRelease: 1
   InteractCamera: {fileID: 1047485252}
-  interactDistance: 1
-  sphereRadius: 0.25
+  interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -10853,9 +10753,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2082534682679745937, guid: 742948677e847c04c8ff10fd3c3f8957, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 680824221}
     - targetCorrespondingSourceObject: {fileID: 2082534682679745937, guid: 742948677e847c04c8ff10fd3c3f8957, type: 3}
       insertIndex: -1
       addedObject: {fileID: 680824220}
