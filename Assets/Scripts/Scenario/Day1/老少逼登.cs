@@ -56,7 +56,6 @@ namespace Scenario.Day1
                 BedIO.gameObject.SetActive(true);
                 ApproachEntryIO.isFinished = true;                      // 只触发一次
                 await ae.WaitForEventOnce(ApproachEntryIO.onTrigger);   // 等待靠近
-                DialogueManager.I.lockMovement = false;
                 DialogueManager.I.SetDialogue(ApproachEntryDialogue);   // 靠近对话
                 
                 process++;
@@ -67,7 +66,6 @@ namespace Scenario.Day1
                 await AwaitOutline(WallIO);     // 等待进入
                 await ae.WaitForSeconds(2.5f);
                 HintManager.I.StopRemain();                             // 关闭提示
-                DialogueManager.I.lockMovement = false;
                 DialogueManager.I.SetDialogue(InsideDialogue);          // 进入对话
                 
                 process++;
@@ -78,7 +76,6 @@ namespace Scenario.Day1
                 TimeManager.I.SkipDay(TimePeriod.Night);                // 光速跳时间到晚上
                 await ae.WaitForSeconds(1f);
                 // Debug.Log("1");
-                DialogueManager.I.lockMovement = false;
                 DialogueManager.I.SetDialogue(GoodbyeDialogue);         // 再见对话
                 // Debug.Log("2");
                 
