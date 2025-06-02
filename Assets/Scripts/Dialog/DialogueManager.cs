@@ -241,7 +241,7 @@ namespace Dialog
         void Update()
         {
             // 如果正在暂停，拒绝交互
-            if (Res.I.menuState == MenuState.OPENING)
+            if (Res.I!=null&&Res.I.menuState == MenuState.OPENING)//开始场景没有res
                 return;
             // 当正在播放时，
             // 如果正在显示动画，打断动画并立即显示全部文字；

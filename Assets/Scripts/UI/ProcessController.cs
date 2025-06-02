@@ -6,7 +6,7 @@ using Dialog;
 using UnityEngine.SceneManagement;
 
 /*
- * 此脚本用于控制背景视频的播放、结束以及对话的触发与结束逻辑
+ * 此脚本用于控制开场界面背景视频的播放、结束以及对话的触发与结束逻辑
  */
 public class ProcessController : MonoBehaviour
 {
@@ -16,6 +16,7 @@ public class ProcessController : MonoBehaviour
     [SerializeField] private Dialogue testDialogue;
     [SerializeField] private Image fadeImage;
     private VideoPlayer videoPlayer;
+    public Button skip;//跳过按钮；
 
     void Start()
     {
@@ -34,15 +35,17 @@ public class ProcessController : MonoBehaviour
         videoPlayer.loopPointReached += OnVideoEnd;
         videoPlayer.Prepare();//准备视频播放
         //订阅对话框播放结束事件
-        DialogueManager.OnDialogueFinished += OnDialogEnd;
+        DialogueManager.OnDialogueFinished += OnEnd;
+        skip.onClick.AddListener(OnEnd);
     }
-
-    private void OnDialogEnd()
+   
+    private void OnEnd()
     {
+        skip.gameObject.SetActive(false);
         StartCoroutine(FadeOut()); 
     }
     IEnumerator FadeOut()
-    {
+    {   
         // 确保初始状态：完全透明
         fadeImage.color = new Color(0f, 0f, 0f, 0f);
         fadeImage.gameObject.SetActive(true); // 激活Image
@@ -61,7 +64,7 @@ public class ProcessController : MonoBehaviour
         fadeImage.color = endColor; // 确保最终完全变黑
         LoadScenne();
     }
-    private static void LoadScenne()
+    private void LoadScenne()
     {
         SceneManager.LoadScene("Office");//跳转到办公室场景
     }
@@ -105,6 +108,7 @@ public class ProcessController : MonoBehaviour
             videoPlayer.loopPointReached -= OnVideoEnd;
         }
 
-        DialogueManager.OnDialogueFinished -= OnDialogEnd;  // 防止意外
+        DialogueManager.OnDialogueFinished -= OnEnd;  // 防止意外
+        skip.onClick.RemoveListener(OnEnd);
     }
 }

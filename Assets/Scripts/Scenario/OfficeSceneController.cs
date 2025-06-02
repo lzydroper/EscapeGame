@@ -37,6 +37,9 @@ namespace Scenario
             InteractableObject.OnInteractAction += OnFirstInteract;//第一次按下e键交互的响应事件
             KeyPickUpIO.OnKeyPickedUp += OnKeyPickedUp;
             LetterPickUpIO.OnLetterClick += OnLetterClick;
+            DialogueManager.I.SetDialogue(startDialogue);//入场对话播放
+            Res.I.Toolbar.SetActive(false);
+            Res.I.HUDMain.SetActive(false);
             StartCoroutine(OnEntry());
         }
 
@@ -44,7 +47,7 @@ namespace Scenario
         {
             StartCoroutine(ScreenFader.I.FadeIn(1));//淡入
             yield return new WaitForSeconds(1);
-            DialogueManager.I.SetDialogue(startDialogue);//入场对话播放
+            
         }
         private void OnFirstDialogueFinished()
         {
@@ -97,28 +100,26 @@ namespace Scenario
             yield return new WaitForSeconds(1);
             //换背景
             background.gameObject.SetActive(true);
+            Res.I.HUDMain.gameObject.SetActive(false);
+            Res.I.Toolbar.gameObject.SetActive(false);//后面都不需要显示了
+            DialogueManager.I.SetDialogue(endDialogue);//播放结束对话
             //淡入
             StartCoroutine(ScreenFader.I.FadeIn(1));
             yield return new WaitForSeconds(1);
-            //播放结束对话
-            DialogueManager.I.SetDialogue(endDialogue);
+           
             OnSecondDialogFinished = () => StartCoroutine(TransitionToNextScene());
             DialogueManager.OnDialogueFinished += OnSecondDialogFinished;
         }
         private void OnKeyPickedUp()
         {
-            // 关于物品栏的教学
-            StartCoroutine(AdvancedInteractionTraining());
-        }
-        private IEnumerator AdvancedInteractionTraining()
-        {
             HintManager.I.ShowHint(HintManager.HintType.Info, "提示", "使用鼠标滚轮选择物品，按Q键检视", false);
             KeyPickUpIO.OnKeyPickedUp -= OnKeyPickedUp;
-            yield return null;
         }
 
         private IEnumerator TransitionToNextScene()
         {
+            Res.I.Toolbar.SetActive(false);
+            Res.I.HUDMain.SetActive(false);
             StartCoroutine(ScreenFader.I.FadeOut(1));
             yield return new WaitForSeconds(1.5f);
             DialogueManager.OnDialogueFinished -= OnSecondDialogFinished;

@@ -9,7 +9,7 @@ namespace Interactable
         public bool disableAfterInteraction = true;
         public Dialogue dialogue;
 
-        private void Awake()
+        private void Start()
         {
             // if (Res.I.Toolbar!=null) Res.I.Toolbar.SetActive(false);
             // 自动获取Dialogue组件

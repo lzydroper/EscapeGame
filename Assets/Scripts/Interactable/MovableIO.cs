@@ -20,7 +20,7 @@ namespace Interactable
         private float interactCooldown = 1f;//添加冷却时间避免按下和释放同时执行
         private Collider Collider;
 
-        private void Awake()
+        private void Start()
         {
             Collider = GetComponent<Collider>(); 
             rb = GetComponent<Rigidbody>();
@@ -36,8 +36,6 @@ namespace Interactable
             Debug.Log("开始移动物体");
             StartHolding();   
         }
-
-
         private void StartHolding()
         {
             lastInteractTime = Time.time;

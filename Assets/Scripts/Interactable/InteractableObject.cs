@@ -54,7 +54,6 @@ namespace Interactable
             {
                 ActionText = Res.I.ActionText;
             }
-
             if (outline == null)
             {
                 outline = GetComponent<Outline>();
