@@ -91,6 +91,7 @@ namespace Dialog
                 Res.I.HUDMain.SetActive(true);
                 Res.I.Toolbar.SetActive(true);
                 Res.I.playerController.UnlockAll();
+                lockMovement = true;
             }
         }
 

@@ -1766,8 +1766,8 @@ CanvasGroup:
   m_GameObject: {fileID: 17229744}
   m_Enabled: 1
   m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!114 &17229747
 MonoBehaviour:
@@ -45978,6 +45978,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -94242,6 +94243,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -147797,8 +147799,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 379.29395, y: -49.99979}
-  m_SizeDelta: {x: 441.4121, y: 253.4}
+  m_AnchoredPosition: {x: 379.29395, y: -49.99997}
+  m_SizeDelta: {x: 441.4121, y: 36.21}
   m_Pivot: {x: 0.5, y: 1.0000008}
 --- !u!222 &357603981
 CanvasRenderer:
@@ -147828,7 +147830,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "    \u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC\u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC"
+  m_text: "    \u6D88\u706D\u521D\u4EE3\u5965\u7279\u66FC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c991646252fe3c14aa3347f3c22d5d6d, type: 2}
   m_sharedMaterial: {fileID: 2979193228837331801, guid: c991646252fe3c14aa3347f3c22d5d6d, type: 2}
@@ -172066,6 +172068,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -212393,6 +212396,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -228503,6 +228507,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -249173,6 +249178,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -267190,6 +267196,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -267665,6 +267672,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -281821,6 +281829,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -361307,6 +361316,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -388159,6 +388169,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -420085,6 +420096,7 @@ MonoBehaviour:
   isAutoRelease: 1
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -572455,6 +572467,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -589887,7 +589900,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 660, y: 455}
-  m_SizeDelta: {x: 600, y: 308.4}
+  m_SizeDelta: {x: 600, y: 150}
   m_Pivot: {x: 0.5, y: 1.0000001}
 --- !u!114 &1821634268
 MonoBehaviour:
@@ -589936,8 +589949,8 @@ CanvasGroup:
   m_GameObject: {fileID: 1821634266}
   m_Enabled: 1
   m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!114 &1821634271
 MonoBehaviour:
@@ -610290,6 +610303,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -630250,6 +630264,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -674754,6 +674769,7 @@ MonoBehaviour:
   isAutoRelease: 0
   InteractCamera: {fileID: 0}
   interactDistance: 3
+  sphereRadius: 0.1
   onInteract:
     m_PersistentCalls:
       m_Calls: []
