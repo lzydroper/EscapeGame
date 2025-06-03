@@ -53,7 +53,7 @@ namespace Quests
             {
                 quest.Accept();
                 questsAccepted.Add(quest);
-                HintManager.I.ShowHint($"接取任务：{quest.title}");
+                // HintManager.I.ShowHint($"接取任务：{quest.title}");
             }
         }
 

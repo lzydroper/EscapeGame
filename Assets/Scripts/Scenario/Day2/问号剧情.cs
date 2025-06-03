@@ -31,6 +31,11 @@ namespace Scenario.Day2
         public Dialogue repeatGoHomeDialogue;
         public GameObject Jailor;         // 记得开始把他给关了
 
+        protected override void Init()
+        {
+            father.enabled = false;
+        }
+
         protected override async void OnEntry()
         {
             try
