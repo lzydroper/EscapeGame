@@ -125143,7 +125143,7 @@ MonoBehaviour:
   process: 0
   isBeginWith: 0
   nextScenario: {fileID: 0}
-  father: {fileID: 1782013372}
+  father: {fileID: 0}
   "\u76D0\u763E\u72AF\u4E86": {fileID: 255104809}
   "\u6211\u8981\u62BD\u76D0": {fileID: 986134448}
   GalenHint: "\u5730\u4E0B\u6C34\u7262\u7684\u697C\u68AF\u53E3\u9644\u8FD1\u6216\u8BB8\u80FD\u627E\u5230\u76D6\u4F26"
@@ -619649,6 +619649,8 @@ MonoBehaviour:
   BackWallIO: {fileID: 769046170}
   OutBrickIO: {fileID: 1735958848}
   BedIO: {fileID: 2091555297}
+  father: {fileID: 1956114792}
+  repeatGoHomeDialogue: {fileID: 1930567762}
 --- !u!1001 &1923770205
 PrefabInstance:
   m_ObjectHideFlags: 0

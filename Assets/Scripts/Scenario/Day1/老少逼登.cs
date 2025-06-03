@@ -2,6 +2,7 @@ using System;
 using Dialog;
 using Interactable;
 using Inventory;
+using NPC;
 using ae = AwaiterExtensions;
 using io = Interactable.InteractableObject;
 /*
@@ -32,6 +33,8 @@ namespace Scenario.Day1
         public io BackWallIO;       // 不准回去
         public io OutBrickIO;       // 不准跑去那边
         public io BedIO;            // 开始不准睡觉
+        public Npc father;      // 记得开始把他给关了
+        public Dialogue repeatGoHomeDialogue;
 
         protected override void Init()
         {
@@ -39,6 +42,7 @@ namespace Scenario.Day1
             OutBrickIO.enabled = false;
             BedIO.enabled = false;
             BedIO.gameObject.SetActive(false);
+            father.enabled = false;
         }
 
         protected override void Start()
@@ -83,6 +87,8 @@ namespace Scenario.Day1
                 HintManager.I.ShowHint(BackHint, true);
                 BackWallIO.enabled = true;
                 BedIO.enabled = true;
+                father.enabled = true;  // 再交互神父就一直说屁话
+                father.SetRepeatDialogue(repeatGoHomeDialogue);
                 // 强迫滚回自己的牢房
                 // 出去
                 process++;
