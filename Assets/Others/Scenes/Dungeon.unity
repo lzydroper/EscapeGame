@@ -149166,7 +149166,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 357603979}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
@@ -252764,7 +252764,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 67c0199fd0fb86044a87e1b85e0f67f3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -488353,7 +488353,7 @@ MonoBehaviour:
   canvasGroup: {fileID: 1821634270}
   panelRect: {fileID: 1821634267}
   showDuration: 2
-  infoIcon: {fileID: 226088489, guid: 8aa9ee02102892248976d3e59fa2e86d, type: 3}
+  infoIcon: {fileID: 21300000, guid: 67c0199fd0fb86044a87e1b85e0f67f3, type: 3}
   warningIcon: {fileID: -1113297323, guid: 8aa9ee02102892248976d3e59fa2e86d, type: 3}
   errorIcon: {fileID: -1113297323, guid: 8aa9ee02102892248976d3e59fa2e86d, type: 3}
 --- !u!114 &1415443681
@@ -533798,7 +533798,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1859038647}
   m_HandleRect: {fileID: 1859038646}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -591063,9 +591063,9 @@ MonoBehaviour:
   m_ChildAlignment: 2
   m_Spacing: 0
   m_ChildForceExpandWidth: 0
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -619598,7 +619598,7 @@ MonoBehaviour:
   isBeginWith: 1
   nextScenario: {fileID: 1923434770}
   awakeDialogue: {fileID: 373342120}
-  waitTime1: 2.5
+  waitTime1: 0.5
   tooDarkDialogue: {fileID: 2006973833}
   underTheBed: {fileID: 83048527}
   underTheBedDialogue: {fileID: 1850742323}
@@ -619608,14 +619608,14 @@ MonoBehaviour:
   QheckHint: "\u6309 [Q] \u952E\u53EF\u67E5\u770B\u9009\u4E2D\u7684\u7269\u54C1"
   cottonPickup: {fileID: 1070907486}
   getCottonDialogue: {fileID: 947625066}
-  waitTime2: 2.5
+  waitTime2: 0.5
   CraftHint: "- \u4F60\u6536\u96C6\u5230\u4E86\u3010\u65AD\u5E8A\u817F\u3011\u548C\u3010\u68C9\u7D6E\u3011\u3002\u6216\u8BB8\u53EF\u4EE5\u5C06\u5B83\u4EEC\u7EC4\u5408\u8D77\u6765\u5236\u9020\u5149\u6E90\u3002\u6309
     [C] \u952E\u6253\u5F00\u5408\u6210\u754C\u9762\uFF0C\u5C1D\u8BD5\u5C06\u5B83\u4EEC\u7EC4\u5408\u6210\u3010\u706B\u628A\u3011\u3002"
   torch: {fileID: 11400000, guid: f42b8dcf443d71b47956e5ccc334aa3b, type: 2}
   UseHint: "\u82E5\u7269\u54C1\u53EF\u4EE5\u4F7F\u7528\uFF0C\u70B9\u51FB\u4F7F\u7528\u6216\u6309
     [R] \u952E\u53EF\u4EE5\u4F7F\u7528\u9009\u4E2D\u7684\u7269\u54C1"
   useTorchDialogue: {fileID: 688306517}
-  waitTime3: 2.5
+  waitTime3: 0.5
   LaoBiDengDialogue: {fileID: 772862499}
   TeleportHint: "\u90A3\u5757\u77F3\u5934\u540E\u9762\u4F3C\u4E4E\u6709\u4E1C\u897F\uFF0C[E]\u4EA4\u4E92\u8BD5\u8BD5\u770B"
   brickTeleport: {fileID: 1895231545}
@@ -652873,7 +652873,7 @@ MonoBehaviour:
   jailorHint: "<color=red>\u72F1\u5352</color>\u5DF2\u5F00\u59CB\u5728\u76D1\u72F1\u8D70\u5ECA\u5DE1\u903B\u3002\u8FDB\u5165\u4ED6\u4EEC\u7684\u89C6\u91CE\u5C06\u4F1A\u88AB\u8FFD\u6355\u3002\u88AB\u72F1\u5352\u6293\u5230\u5C06\u88AB\u6253\u660F\uFF0C\u76F4\u63A5\u8FDB\u5165\u4E0B\u4E00\u5929\u3002"
   FtoOutBrickIO: {fileID: 1735958848}
   finishQuestDialogue: {fileID: 203041508}
-  father: {fileID: 0}
+  father: {fileID: 1956114792}
   repeatGoWorkDialogue: {fileID: 1230661724}
   repeatGoHomeDialogue: {fileID: 1930567762}
   Jailor: {fileID: 699900843}
