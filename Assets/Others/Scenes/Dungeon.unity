@@ -706454,7 +706454,7 @@ PrefabInstance:
       objectReference: {fileID: 1467469590}
     - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
       propertyPath: spriteMaps.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
       propertyPath: playerCharacterController
@@ -706465,9 +706465,17 @@ PrefabInstance:
       value: "\u5510\u4EE3\u65AF"
       objectReference: {fileID: 0}
     - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: spriteMaps.Array.data[1]._name
+      value: "\u6CD5\u91CC\u4E9A\u795E\u752B"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
       propertyPath: spriteMaps.Array.data[0].sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 62a213d2ae0776949b43257cde62d2b0, type: 3}
+      objectReference: {fileID: 21300000, guid: 9432b942e86b8c841aaec602e0f27c13, type: 3}
+    - target: {fileID: 3406476243812034317, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
+      propertyPath: spriteMaps.Array.data[1].sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 544122b98345bfa46a927662e8e38af9, type: 3}
     - target: {fileID: 8038209372097488579, guid: dd1dc7cdc8779324b99eb35bf3220582, type: 3}
       propertyPath: m_Name
       value: Res
